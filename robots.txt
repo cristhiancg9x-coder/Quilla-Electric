@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
-Sitemap: https://www.quillaelectric.site/sitemap.xml
+Sitemap: https://www.quillaelectric.com/sitemap.xml
