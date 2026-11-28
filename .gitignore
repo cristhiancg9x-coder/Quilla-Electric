@@ -35,3 +35,6 @@ yarn-error.log*
 
 # Auditorías SEO locales (datos de rastreo)
 quillaelectric.com-audit/
+
+# Dependencias de herramientas locales
+node_modules/

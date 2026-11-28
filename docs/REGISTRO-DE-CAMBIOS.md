@@ -1,0 +1,121 @@
+# Registro de cambios y guía para futuras mejoras — quillaelectric.com
+
+> Documento interno. La carpeta `docs/` y todos los `.md` están en `.vercelignore`: **no se publican en la web y no afectan al SEO**.
+> Antes de tocar contenido, leer también [CONTEXTO-NEGOCIO.md](CONTEXTO-NEGOCIO.md) (qué se puede y qué no se puede prometer) y [PLAN-PALABRAS-CLAVE.md](PLAN-PALABRAS-CLAVE.md) (qué palabra clave ataca cada página).
+
+---
+
+## 1. Estado actual (28-11-2026)
+
+- **Dominio:** https://www.quillaelectric.com (Vercel, HTML estático, `cleanUrls`). El dominio antiguo `quillaelectric.site` **venció** y no redirige.
+- **18 páginas indexables** (todas en `sitemap.xml`):
+  - Portada `/`
+  - Servicios (6): `/luces-de-emergencia-arequipa`, `/cableado-electrico-arequipa`, `/instalacion-tablero-electrico-arequipa`, `/deteccion-fugas-corriente-arequipa`, `/instalacion-extractores-arequipa`, `/electricista-obras-civiles-arequipa` (acabados para constructoras).
+  - Distritos (11): `/electricista-<distrito>`.
+- **Otras rutas públicas:** `/404.html` (noindex), `/descargas/quilla-electric-presentacion-constructoras.pdf`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`.
+- **Auditoría SEO (28-11-2026): 74/100.** Técnico 82 · Contenido 54 · On-page 78 · Schema 84 · Rendimiento 92 · IA 64 · Imágenes 85 · Local 46. La nota es **anterior** a las páginas nuevas y a la reescritura de luces de emergencia; repetir la auditoría para medir.
+- **Primeros datos de Search Console (21–26 nov 2026):** 51 impresiones, 4 clics, posición media 4,9. «electricista arequipa» en el puesto ~6,7. La página más mostrada es Cercado.
+
+---
+
+## 2. Historial de cambios (commits en `main`)
+
+| Fecha | Commit | Qué se hizo |
+|---|---|---|
+| 28-11-2026 | `0d20064` | Reenfoque de la portada y de la página de constructoras (acabados). Nuevas páginas de **cableado** y **extractores**. Schema: un único `Electrician` (`#business`) y `Service` en las demás páginas. Breadcrumb visible. Dimensiones de imagen corregidas. `og:image` en JPG. |
+| 28-11-2026 | (sin commit propio) | Se quitó la animación que dejaba invisible la sección Servicios (`app.js` / `style.css`). |
+| 28-11-2026 | `5f5cdf6` | Correcciones de la auditoría: comentario HTML roto que mostraba texto interno en la portada, `404.html` propia, `.vercelignore`, cabeceras de seguridad (CSP en Report-Only), sin «24h» en títulos de distrito, footer unificado, `WebSite`/`WebPage` en schema, Instagram. |
+| 28-11-2026 | `854d1cb` | Datos del negocio: Equipo Quilla, RUC, correo, garantía y «precios accesibles» en footer, portada, servicios y schema. |
+| 28-11-2026 | `059a25a` | Investigación de palabras clave (autocompletado de Google Perú). **Luces de emergencia reescrita** (ITSE, mantenimiento, certificado de operatividad sin prometer emitirlo). Nuevas páginas de **tableros** y **fugas de corriente**. **Pozo a tierra eliminado** de toda la web. `docs/CONTEXTO-NEGOCIO.md` y `docs/PLAN-PALABRAS-CLAVE.md`. |
+| 28-11-2026 | `8ea6f3d` | Según Search Console: bloque «Más servicios en [distrito]» en los 11 distritos y 3 preguntas frecuentes nuevas en Cercado y Cayma. |
+| 28-11-2026 | `ebd8cc2` | Presentaciones PDF (servicios y constructoras) con el logo de la web. PDF de constructoras descargable desde su página. |
+| 28-11-2026 | `22dfebc` | Presentaciones sin fotos: tarjeta de contacto con QR y bloques de transparencia. PDF de la web actualizado (175 KB). |
+
+Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirmaciones falsas (pozo, INDECI, certificados) y fijado el horario lun–sáb 24 h; `54a091d` (22-11-2026) migró a quillaelectric.com.
+
+---
+
+## 3. Decisiones que NO se deben revertir
+
+1. **No ofrecer pozo a tierra** (instalación, mantenimiento ni medición): el negocio no lo hace, aunque tenga mucha demanda en Google.
+2. **No prometer certificados** (operatividad de luces de emergencia, pozo a tierra). Explicar que los firma un profesional habilitado (generalmente ingeniero colegiado).
+3. **No publicar precios en cifras.** Mensaje: «precios accesibles, se conversan antes de empezar; cotización gratis».
+4. **Garantía:** «Todo trabajo lo realizamos con garantía, porque somos técnicos especializados». No decir «garantía escrita» ni plazos.
+5. **Único teléfono público:** 902 330 555. No publicar ningún otro número (ni en la web ni en documentos del repositorio, que está en GitHub).
+6. **Sin reseñas, obras ni cifras inventadas.** El bloque de testimonios de la portada está comentado: activarlo solo con reseñas reales de Google.
+7. **Factura:** la web dice «boleta y factura». Pendiente de que el dueño confirme con SUNAT que su régimen permite factura; si no, cambiar a «boleta» en toda la web, schema, `llms.txt` y presentaciones.
+8. **Sin cifras de normativa no verificadas** (por ejemplo, minutos de autonomía de luces de emergencia).
+9. **Lo industrial** se menciona, pero sin página propia (el negocio lo hace solo ocasionalmente).
+10. **URL `/electricista-obras-civiles-arequipa`:** se mantiene aunque el contenido sea «acabados para constructoras», porque ya está indexada. Si se cambia, añadir una redirección 301 en `vercel.json` y actualizar sitemap, schema, `llms.txt`, enlaces y presentaciones.
+
+---
+
+## 4. Estructura del proyecto
+
+| Ruta | Para qué sirve | ¿Se publica? |
+|---|---|---|
+| `*.html`, `style.css`, `app.js`, `img/`, `favicon.ico` | La web | Sí |
+| `sitemap.xml`, `robots.txt`, `llms.txt` | SEO y buscadores con IA | Sí |
+| `descargas/` | PDF descargable para constructoras | Sí |
+| `404.html` | Página de error (noindex) | Sí |
+| `vercel.json` | Redirecciones, caché y cabeceras de seguridad | Configuración |
+| `docs/` | Este registro, contexto del negocio, plan de palabras clave | **No** |
+| `presentaciones/` | PDFs y su generador | **No** |
+| `scripts/` | Google Apps Script del formulario y optimizador de imágenes | **No** |
+| `quillaelectric.com-audit/` | Informes de auditoría (además en `.gitignore`: solo local) | **No** |
+
+**Versionado de recursos:** al cambiar `style.css` o `app.js`, subir el número en todas las páginas (`style.css?v=8`, `app.js?v=4` al 28-11-2026) para que los navegadores no usen la copia vieja.
+
+---
+
+## 5. Cómo hacer cambios sin romper el SEO
+
+Lista de comprobación antes de cada `git push`:
+
+- [ ] Cada página mantiene **un solo `<h1>`**, `<title>` (≤ 60 car.) y `meta description` (≤ 160 car.) **únicos**.
+- [ ] `canonical`, `og:url` y el `@id` del schema apuntan a la URL limpia de la página (`https://www.quillaelectric.com/<slug>`).
+- [ ] Si cambian las preguntas frecuentes visibles, **actualizar también el `FAQPage` del JSON-LD** (deben coincidir).
+- [ ] El JSON-LD es válido: un único `Electrician` en la portada (`#business`); las demás páginas usan `Service` con `provider` → `#business`.
+- [ ] Página nueva: añadirla a `sitemap.xml`, `llms.txt`, al footer de **todas** las páginas, al bloque «Más servicios» de los distritos y, si es un servicio, a la portada.
+- [ ] Ningún enlace interno roto (todas las URLs internas sin `.html`, empezando por `/`).
+- [ ] Ninguna mención a pozo a tierra, certificados propios, precios en cifras ni teléfonos distintos.
+- [ ] No hay comentarios HTML que contengan `<!--` o `-->` dentro (rompen el comentario y muestran texto en la página).
+- [ ] Revisar en móvil (375 px): sin desbordes y con los botones de llamada y WhatsApp visibles.
+- [ ] Tras publicar: en Search Console, reenviar `sitemap.xml` y pedir la indexación de las páginas cambiadas.
+
+---
+
+## 6. Presentaciones PDF
+
+- **Archivos:** `presentaciones/Quilla-Electric-presentacion-servicios.pdf` (7 pág.) y `presentaciones/Quilla-Electric-presentacion-constructoras.pdf` (6 pág.).
+- **Copia pública:** `descargas/quilla-electric-presentacion-constructoras.pdf`, enlazada desde la página de constructoras. Si cambia el PDF, **copiarlo también aquí** y actualizar el tamaño en el texto del enlace.
+- **Cómo regenerarlas:**
+  1. `cd presentaciones/src` → `npm install` (instala `qrcode`, declarado en `package.json`).
+  2. `node generar-presentaciones.js` → crea los HTML en `presentaciones/src/`.
+  3. Imprimir a PDF con Microsoft Edge:
+     ```
+     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf="C:\PROYECTOS\QUILLA-ELECTRIC-WEB\presentaciones\Quilla-Electric-presentacion-servicios.pdf" "file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/presentaciones/src/presentacion-servicios.html"
+     ```
+     (repetir con `constructoras`).
+- Actualmente **no llevan fotos** (decisión del dueño). Cuando haya fotos reales de trabajos, se pueden volver a añadir.
+
+---
+
+## 7. Pendientes (por orden de impacto)
+
+**Del dueño (fuera del código):**
+1. Reseñas reales en la ficha de Google (meta: 20–25 en 3 meses) y responderlas todas.
+2. Ficha de Google: solo el 902 330 555, categoría «Electricista», servicios, zona de servicio y fotos reales.
+3. Confirmar con SUNAT si puede emitir factura.
+4. Directorios con datos idénticos: Páginas Amarillas Perú, Bing Places, Apple Business Connect.
+5. Fotos reales del equipo y de trabajos (sobre todo extractores, Cayma y Cerro Colorado).
+6. Exportar Search Console → Rendimiento a **finales de diciembre de 2026** y comparar con la sección 1.
+
+**De código (cuando haya material):**
+1. Reemplazar el recuadro con emojis de «Quiénes te atienden» por una foto real del equipo.
+2. Página «Proyectos» con obras reales (fotos, distrito, año, alcance).
+3. Contenido único para Cayma y Cerro Colorado (los únicos distritos con búsquedas propias).
+4. Blog: «¿Por qué salta la llave?», «extractor de baño sin ventana», «cómo detectar una fuga de corriente» (hay imágenes preparadas en `img/`).
+5. Pasar la CSP de `Content-Security-Policy-Report-Only` a `Content-Security-Policy` cuando la consola no muestre avisos.
+6. Opcional: rutas absolutas (`/style.css`, `/img/...`) en todas las páginas; IndexNow para Bing.
+7. Repetir `/seo-audit https://www.quillaelectric.com` en 6–8 semanas.
