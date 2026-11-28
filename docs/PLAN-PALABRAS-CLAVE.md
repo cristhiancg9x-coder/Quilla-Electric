@@ -47,3 +47,27 @@ El autocompletado muestra **qué busca la gente**, no cuánto. Para volúmenes e
 ## Próximos pasos que necesitan al dueño
 - Exportar de **Search Console → Rendimiento → Consultas** (CSV de los últimos 3 meses) para ver por qué palabras ya aparece la web.
 - Opcional: exportar ideas del **Planificador de palabras clave de Google Ads** (gratis con cuenta) para «electricista arequipa», «luces de emergencia», «tablero eléctrico», «extractor de baño».
+
+## Datos reales de Search Console (exportado el 28-11-2026)
+Solo hay ~6 días de datos (21–26 nov 2026, dominio .com recién indexado): 51 impresiones, 4 clics, posición media 4,9. Repetir el análisis a finales de diciembre.
+
+| Consulta | Impresiones | Posición |
+|---|---|---|
+| electricista arequipa | 9 | 6,7 |
+| electricistas arequipa | 1 | 10 |
+| electricista a domicilio arequipa | 1 | 1 |
+| electrician near me | 1 | 1 |
+| who are the top-rated electricians for house rewiring in my area? (búsqueda tipo IA) | 1 | 2 |
+
+| Página | Impresiones | Clics | Posición |
+|---|---|---|---|
+| /electricista-cercado-arequipa | 20 | 1 | 7,3 |
+| / | 15 | 1 | 1,5 |
+| /electricista-cayma | 9 | 1 | 5,2 |
+| /electricista-jacobo-hunter | 7 | 0 | 3,9 |
+| /electricista-obras-civiles-arequipa | 6 | 1 | 5,2 |
+| /luces-de-emergencia-arequipa | 5 | 0 | 7,0 |
+
+**Lectura:** «electricista arequipa» ya está en la primera página (puesto ~7): es la palabra clave a empujar hasta el top 3. Google muestra mucho la página de Cercado (centro de Arequipa) para búsquedas generales. 75 % de las impresiones vienen de móvil.
+
+**Aplicado:** bloque «Más servicios en [distrito]» con enlaces a las 6 páginas de servicio en los 11 distritos, enlace a la portada con el texto «electricistas en Arequipa», y 3 preguntas frecuentes nuevas en Cercado y Cayma (precio, garantía, comprobante).
