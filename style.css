@@ -278,6 +278,16 @@ body {
     flex-wrap: wrap;
 }
 
+.hero-download {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+}
+
+.hero-download a {
+    color: var(--accent-amber);
+    font-weight: 700;
+}
+
 .hero-highlights {
     list-style: none;
     display: flex;

@@ -1,6 +1,7 @@
 # Archivos del repositorio que no deben publicarse en la web
 scripts/
 docs/
+presentaciones/
 raw_assets/
 quillaelectric.com-audit/
 .vscode/
