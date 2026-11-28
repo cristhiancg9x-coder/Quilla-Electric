@@ -21,7 +21,7 @@
     <meta property="og:title" content="Electricista en Cercado de Arequipa 24h | A Domicilio">
     <meta property="og:description" content="Electricista en el Cercado de Arequipa: Vallecito, Centro Histórico y avenidas principales. Reparación de cortocircuitos y tableros. Cotiza por WhatsApp.">
     <meta property="og:url" content="https://www.quillaelectric.com/electricista-cercado-arequipa">
-    <meta property="og:image" content="https://www.quillaelectric.com/img/og-cover.webp">
+    <meta property="og:image" content="https://www.quillaelectric.com/img/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Electricista técnico a domicilio en Cercado de Arequipa Arequipa - Quilla Electric">
@@ -30,9 +30,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Electricista en Cercado de Arequipa 24h | A Domicilio">
     <meta name="twitter:description" content="Electricista en el Cercado de Arequipa: Vallecito, Centro Histórico y avenidas principales. Reparación de cortocircuitos y tableros. Cotiza por WhatsApp.">
-    <meta name="twitter:image" content="https://www.quillaelectric.com/img/og-cover.webp">
+    <meta name="twitter:image" content="https://www.quillaelectric.com/img/og-cover.jpg">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
 
     <!-- Schema.org (JSON-LD) -->
     <script type="application/ld+json">
@@ -40,41 +40,28 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Electrician",
-            "@id": "https://www.quillaelectric.com/electricista-cercado-arequipa#business",
-            "name": "Quilla Electric - Cercado de Arequipa",
+            "@type": "Service",
+            "@id": "https://www.quillaelectric.com/electricista-cercado-arequipa#service",
+            "name": "Electricista a Domicilio en el Cercado de Arequipa",
+            "description": "Electricista en el Cercado de Arequipa: Vallecito, Centro Histórico y avenidas principales. Reparación de cortocircuitos y tableros. Cotiza por WhatsApp.",
             "url": "https://www.quillaelectric.com/electricista-cercado-arequipa",
-            "logo": "https://www.quillaelectric.com/img/logo-main.svg",
-            "image": "https://www.quillaelectric.com/img/og-cover.webp",
-            "telephone": "+51902330555",
-            "priceRange": "S/.",
-            "currenciesAccepted": "PEN",
-            "paymentAccepted": "Efectivo, Yape, Plin, Transferencia Bancaria",
-            "sameAs": [
-              "https://www.facebook.com/QuillaElectricArequipa",
-              "https://share.google/JVVbW0G4g45U4PdG6"
-            ],
-            "hasMap": "https://share.google/JVVbW0G4g45U4PdG6",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Cercado de Arequipa",
-              "addressRegion": "Arequipa",
-              "addressCountry": "PE"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": -16.3988,
-              "longitude": -71.5369
-            },
-            "openingHoursSpecification": {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-              "opens": "00:00",
-              "closes": "23:59"
-            },
+            "serviceType": "Servicios de electricista",
             "areaServed": {
               "@type": "AdministrativeArea",
               "name": "Cercado de Arequipa"
+            },
+            "provider": {
+              "@type": "Electrician",
+              "@id": "https://www.quillaelectric.com/#business",
+              "name": "Quilla Electric",
+              "url": "https://www.quillaelectric.com/",
+              "telephone": "+51902330555",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Arequipa",
+                "addressRegion": "Arequipa",
+                "addressCountry": "PE"
+              }
             }
           },
           {
@@ -165,7 +152,7 @@
                         <ul class="menu-links" id="menu-links">
                 <li><a href="/">Inicio</a></li>
                 <li><a href="/luces-de-emergencia-arequipa">Luces de Emergencia</a></li>
-                <li><a href="/electricista-obras-civiles-arequipa">Obras Civiles</a></li>
+                <li><a href="/electricista-obras-civiles-arequipa">Constructoras</a></li>
                 <li><a href="/#cobertura">Otras Zonas</a></li>
                 <li><a href="#contacto" class="btn-call-nav">
                     <svg class="icon-svg" width="16" height="16"><use href="#icon-wa"/></svg>
@@ -179,8 +166,8 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="container hero-content">
-                <nav class="breadcrumb-nav" aria-label="Ruta de navegación" style="margin-bottom:1rem;font-size:0.95rem;color:#94a3b8;">
-                    <a href="/" style="color:#f59e0b;text-decoration:none;">Inicio</a> &gt; <span style="color:#ffffff;">Cercado de Arequipa</span>
+                <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+                    <a href="/">Inicio</a> &gt; <span aria-current="page">Cercado de Arequipa</span>
                 </nav>
                 <span class="hero-tagline">🔌 Servicio Técnico a Domicilio en Cercado de Arequipa</span>
                 <h1>Electricista a Domicilio en el Cercado de Arequipa</h1>
@@ -246,7 +233,7 @@
                 <p class="section-desc">Trabajos profesionales con garantía y repuestos de marcas líderes (Indeco, Schneider, Bticino):</p>
                 <div class="servicios-grid">
                     <article class="servicio-card">
-                        <img src="img/instalacion-hogar.webp" alt="Instalaciones eléctricas en Cercado de Arequipa Arequipa" loading="eager" fetchpriority="high" decoding="async" width="760" height="589">
+                        <img src="img/instalacion-hogar.webp" alt="Instalaciones eléctricas en Cercado de Arequipa Arequipa" loading="lazy" decoding="async" width="760" height="589">
                         <div class="servicio-body">
                             <h3>Puntos de Luz y Tomacorrientes</h3>
                             <p>Instalación de interruptores, lámparas LED, dicroicos y tomacorrientes con polo a tierra para viviendas y negocios.</p>
@@ -264,7 +251,7 @@
                     </article>
 
                     <article class="servicio-card">
-                        <img src="img/tablero-industrial.webp" alt="Armado de tableros eléctricos en Cercado de Arequipa" loading="lazy" decoding="async" width="735" height="1000">
+                        <img src="img/tablero-industrial.webp" alt="Armado de tableros eléctricos en Cercado de Arequipa" loading="lazy" decoding="async" width="563" height="1000">
                         <div class="servicio-body">
                             <h3>Tableros y Llaves Diferenciales</h3>
                             <p>Armado, peinado y actualización de tableros eléctricos con interruptores termomagnéticos y diferenciales certificados.</p>
@@ -375,7 +362,11 @@
                     <span class="footer-sep" aria-hidden="true">·</span>
                     <a href="/luces-de-emergencia-arequipa">Luces de Emergencia</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="/electricista-obras-civiles-arequipa">Obras Civiles</a>
+                    <a href="/electricista-obras-civiles-arequipa">Constructoras</a>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <a href="cableado-electrico-arequipa">Cableado Eléctrico</a>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <a href="instalacion-extractores-arequipa">Extractores</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
                     <a href="https://www.facebook.com/QuillaElectricArequipa" target="_blank" rel="noopener">Facebook</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
@@ -408,6 +399,6 @@
         <svg class="icon-svg" width="20" height="20"><use href="#icon-arrow-up"/></svg>
     </button>
 
-    <script src="app.js?v=3" defer></script>
+    <script src="app.js?v=4" defer></script>
 </body>
 </html>

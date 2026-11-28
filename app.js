@@ -59,30 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Animación progresiva sin parpadeo ni estilos inyectados en carga
-    const revealElements = document.querySelectorAll('.servicio-card, .item-beneficio, .galeria-item');
-    if ('IntersectionObserver' in window && revealElements.length > 0) {
-        const revealObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal-active');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.08,
-            rootMargin: '0px 0px -30px 0px'
-        });
-
-        revealElements.forEach(el => {
-            const rect = el.getBoundingClientRect();
-            // Solo animamos los elementos que aún están debajo de la pantalla inicial
-            if (rect.top > window.innerHeight) {
-                el.classList.add('reveal-ready');
-                revealObserver.observe(el);
-            }
-        });
-    }
+    // 2. (Eliminado) Animación de aparición: ocultaba tarjetas con opacidad 0 y, si el
+    //    observador no se disparaba (saltos con /#servicios, navegadores internos de
+    //    WhatsApp/Facebook), la sección de servicios quedaba en blanco. El contenido
+    //    ahora es siempre visible.
 
     // 3. Indicador de sección activa en el menú (ScrollSpy)
     const sections = document.querySelectorAll('main section[id]');

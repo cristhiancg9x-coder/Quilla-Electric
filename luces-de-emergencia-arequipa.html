@@ -21,7 +21,7 @@
     <meta property="og:title" content="Luces de Emergencia en Arequipa | Instalación y Revisión">
     <meta property="og:description" content="Instalación y mantenimiento de luces de emergencia en Arequipa para comercios, oficinas y edificios. Pruebas de autonomía y norma CNE. Cotiza hoy.">
     <meta property="og:url" content="https://www.quillaelectric.com/luces-de-emergencia-arequipa">
-    <meta property="og:image" content="https://www.quillaelectric.com/img/og-cover.webp">
+    <meta property="og:image" content="https://www.quillaelectric.com/img/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Instalación y mantenimiento de luces de emergencia en Arequipa - Quilla Electric">
@@ -30,9 +30,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Luces de Emergencia en Arequipa | Instalación y Revisión">
     <meta name="twitter:description" content="Instalación y mantenimiento de luces de emergencia en Arequipa para comercios, oficinas y edificios. Pruebas de autonomía y norma CNE. Cotiza hoy.">
-    <meta name="twitter:image" content="https://www.quillaelectric.com/img/og-cover.webp">
+    <meta name="twitter:image" content="https://www.quillaelectric.com/img/og-cover.jpg">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
 
     <!-- Schema.org (JSON-LD) -->
     <script type="application/ld+json">
@@ -40,41 +40,28 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Electrician",
-            "@id": "https://www.quillaelectric.com/luces-de-emergencia-arequipa#business",
-            "name": "Quilla Electric - Luces de Emergencia Arequipa",
+            "@type": "Service",
+            "@id": "https://www.quillaelectric.com/luces-de-emergencia-arequipa#service",
+            "name": "Instalación y Mantenimiento de Luces de Emergencia en Arequipa",
+            "description": "Instalación y mantenimiento de luces de emergencia en Arequipa para comercios, oficinas y edificios. Pruebas de autonomía y norma CNE. Cotiza hoy.",
             "url": "https://www.quillaelectric.com/luces-de-emergencia-arequipa",
-            "logo": "https://www.quillaelectric.com/img/logo-main.svg",
-            "image": "https://www.quillaelectric.com/img/og-cover.webp",
-            "telephone": "+51902330555",
-            "priceRange": "S/.",
-            "currenciesAccepted": "PEN",
-            "paymentAccepted": "Efectivo, Yape, Plin, Transferencia Bancaria",
-            "sameAs": [
-              "https://www.facebook.com/QuillaElectricArequipa",
-              "https://share.google/JVVbW0G4g45U4PdG6"
-            ],
-            "hasMap": "https://share.google/JVVbW0G4g45U4PdG6",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Arequipa",
-              "addressRegion": "Arequipa",
-              "addressCountry": "PE"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": -16.409047,
-              "longitude": -71.537451
-            },
-            "openingHoursSpecification": {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-              "opens": "00:00",
-              "closes": "23:59"
-            },
+            "serviceType": "Servicios de electricista",
             "areaServed": {
               "@type": "AdministrativeArea",
               "name": "Arequipa"
+            },
+            "provider": {
+              "@type": "Electrician",
+              "@id": "https://www.quillaelectric.com/#business",
+              "name": "Quilla Electric",
+              "url": "https://www.quillaelectric.com/",
+              "telephone": "+51902330555",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Arequipa",
+                "addressRegion": "Arequipa",
+                "addressCountry": "PE"
+              }
             }
           },
           {
@@ -166,7 +153,7 @@
                 <li><a href="/">Inicio</a></li>
                 <li><a href="/#servicios">Servicios</a></li>
                 <li><a href="/#cobertura">Cobertura</a></li>
-                <li><a href="electricista-obras-civiles-arequipa">Obras y Edificios</a></li>
+                <li><a href="electricista-obras-civiles-arequipa">Constructoras</a></li>
                 <li><a href="#contacto" class="btn-call-nav">
                     <svg class="icon-svg" width="16" height="16"><use href="#icon-wa"/></svg>
                     Cotizar Luces
@@ -179,8 +166,8 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="container hero-content">
-                <nav class="breadcrumb-nav" aria-label="Ruta de navegación" style="margin-bottom:1rem;font-size:0.95rem;color:#94a3b8;">
-                    <a href="/" style="color:#f59e0b;text-decoration:none;">Inicio</a> &gt; <span style="color:#ffffff;">Luces de Emergencia</span>
+                <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+                    <a href="/">Inicio</a> &gt; <span aria-current="page">Luces de Emergencia</span>
                 </nav>
                 <span class="hero-tagline">🚨 Seguridad Eléctrica y Evacuación Conforme a Norma</span>
                 <h1>Instalación y Mantenimiento de Luces de Emergencia en Arequipa</h1>
@@ -246,7 +233,7 @@
                 <p class="section-desc">Trabajos directos con el técnico electricista para mantener tu sistema siempre operativo:</p>
                 <div class="servicios-grid">
                     <article class="servicio-card">
-                        <img src="img/luces-emergencia.webp" alt="Instalación técnica de luz de emergencia LED sobre pared" loading="eager" fetchpriority="high" decoding="async" width="800" height="905">
+                        <img src="img/luces-emergencia.webp" alt="Instalación técnica de luz de emergencia LED sobre pared" loading="lazy" decoding="async" width="800" height="905">
                         <div class="servicio-body">
                             <h3>Instalación de Nuevos Equipos LED</h3>
                             <p>Montaje seguro con toma eléctrica independiente, fijación sobre muro y orientación de faros direccionales hacia zonas de paso.</p>
@@ -397,7 +384,11 @@
                     <span class="footer-sep" aria-hidden="true">·</span>
                     <a href="luces-de-emergencia-arequipa">Luces de Emergencia</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-obras-civiles-arequipa">Obras Civiles</a>
+                    <a href="electricista-obras-civiles-arequipa">Constructoras</a>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <a href="cableado-electrico-arequipa">Cableado Eléctrico</a>
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <a href="instalacion-extractores-arequipa">Extractores</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
                     <a href="https://www.facebook.com/QuillaElectricArequipa" target="_blank" rel="noopener">Facebook</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
@@ -430,6 +421,6 @@
         <svg class="icon-svg" width="20" height="20"><use href="#icon-arrow-up"/></svg>
     </button>
 
-    <script src="app.js?v=3" defer></script>
+    <script src="app.js?v=4" defer></script>
 </body>
 </html>

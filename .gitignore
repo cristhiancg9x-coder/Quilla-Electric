@@ -24,6 +24,7 @@ raw_assets/
 !img/*.svg
 !img/favicon-*.png
 !img/apple-touch-icon.png
+!img/og-cover.jpg
 !favicon.ico
 
 # Logs
