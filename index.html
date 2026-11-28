@@ -40,6 +40,30 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://www.quillaelectric.com/#website",
+            "url": "https://www.quillaelectric.com/",
+            "name": "Quilla Electric",
+            "inLanguage": "es-PE",
+            "publisher": {
+              "@id": "https://www.quillaelectric.com/#business"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.quillaelectric.com/#webpage",
+            "url": "https://www.quillaelectric.com/",
+            "name": "Electricista en Arequipa | Instalaciones Eléctricas y Acabados",
+            "description": "Electricistas en Arequipa: cableado de casas, departamentos e industrias, luces de emergencia, extractores y acabados para constructoras. Cotiza gratis.",
+            "inLanguage": "es-PE",
+            "isPartOf": {
+              "@id": "https://www.quillaelectric.com/#website"
+            },
+            "about": {
+              "@id": "https://www.quillaelectric.com/#business"
+            }
+          },
+          {
             "@type": "Electrician",
             "@id": "https://www.quillaelectric.com/#business",
             "name": "Quilla Electric",
@@ -52,7 +76,8 @@
             "paymentAccepted": "Efectivo, Yape, Plin, Transferencia Bancaria",
             "sameAs": [
               "https://www.facebook.com/QuillaElectricArequipa",
-              "https://www.google.com/search?kgmid=/g/11mrrqlfrd"
+              "https://www.google.com/search?kgmid=/g/11mrrqlfrd",
+              "https://www.instagram.com/quilla_electric/"
             ],
             "hasMap": "https://www.google.com/maps/search/?api=1&query=Quilla+Electric+Arequipa",
             "address": {
@@ -60,11 +85,6 @@
               "addressLocality": "Arequipa",
               "addressRegion": "Arequipa",
               "addressCountry": "PE"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": -16.409047,
-              "longitude": -71.537451
             },
             "openingHoursSpecification": {
               "@type": "OpeningHoursSpecification",
@@ -144,7 +164,8 @@
                     "@type": "Service",
                     "name": "Cableado Eléctrico de Casas, Departamentos e Industrias",
                     "url": "https://www.quillaelectric.com/cableado-electrico-arequipa",
-                    "description": "Cableado eléctrico completo o por etapas: iluminación, tomacorrientes, circuitos independientes y circuitos de fuerza para locales e industrias."
+                    "description": "Cableado eléctrico completo o por etapas: iluminación, tomacorrientes, circuitos independientes y circuitos de fuerza para locales e industrias.",
+                    "@id": "https://www.quillaelectric.com/cableado-electrico-arequipa#service"
                   }
                 },
                 {
@@ -153,7 +174,8 @@
                     "@type": "Service",
                     "name": "Acabados Eléctricos para Constructoras",
                     "url": "https://www.quillaelectric.com/electricista-obras-civiles-arequipa",
-                    "description": "Colocación de tomacorrientes, interruptores, luminarias, luces de emergencia, extractores y conexión de tableros en la etapa de acabados de obra."
+                    "description": "Colocación de tomacorrientes, interruptores, luminarias, luces de emergencia, extractores y conexión de tableros en la etapa de acabados de obra.",
+                    "@id": "https://www.quillaelectric.com/electricista-obras-civiles-arequipa#service"
                   }
                 },
                 {
@@ -162,7 +184,8 @@
                     "@type": "Service",
                     "name": "Instalación y Mantenimiento de Luces de Emergencia",
                     "url": "https://www.quillaelectric.com/luces-de-emergencia-arequipa",
-                    "description": "Instalación, mantenimiento y pruebas de autonomía de luces de emergencia para comercios, oficinas y edificios."
+                    "description": "Instalación, mantenimiento y pruebas de autonomía de luces de emergencia para comercios, oficinas y edificios.",
+                    "@id": "https://www.quillaelectric.com/luces-de-emergencia-arequipa#service"
                   }
                 },
                 {
@@ -171,7 +194,8 @@
                     "@type": "Service",
                     "name": "Instalación de Extractores para Departamentos",
                     "url": "https://www.quillaelectric.com/instalacion-extractores-arequipa",
-                    "description": "Instalación de extractores de aire en baños y cocinas sin ventilación natural, con su punto eléctrico y encendido."
+                    "description": "Instalación de extractores de aire en baños y cocinas sin ventilación natural, con su punto eléctrico y encendido.",
+                    "@id": "https://www.quillaelectric.com/instalacion-extractores-arequipa#service"
                   }
                 },
                 {
@@ -191,7 +215,8 @@
                   }
                 }
               ]
-            }
+            },
+            "alternateName": "Quilla Electric Arequipa"
           },
           {
             "@type": "FAQPage",
@@ -640,8 +665,9 @@
         <!-- ==========================================================================
              BLOQUE OPCIONAL: RESEÑAS REALES DE GOOGLE MAPS
              Instrucciones: Cuando Quilla Electric acumule reseñas verificadas en su
-             ficha de Google Maps, retira las marcas de comentario <!-- y --> para
-             activar esta sección. Recuerda incluir únicamente testimonios verídicos.
+             ficha de Google Maps, retira las marcas de apertura y cierre del
+             comentario del bloque siguiente para activar esta sección.
+             Recuerda incluir únicamente testimonios verídicos.
         ========================================================================== -->
         <!--
         <section id="opiniones" class="testimonios-section">
@@ -763,36 +789,36 @@
                 <p class="footer-copyright">&copy; 2026 Quilla Electric. Servicio Técnico Electricista Profesional en Arequipa.</p>
                 <p class="footer-horario">Horario de atención: lunes a sábado, las 24 horas.</p>
                 <p class="disclaimer">Técnico electricista calificado e independiente. Garantía y seguridad en cada instalación conforme al Código Nacional de Electricidad.</p>
-                <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-top:0.75rem;">
-                    <a href="electricista-cerro-colorado">Cerro Colorado</a>
+                <div class="footer-links">
+                    <a href="/electricista-cerro-colorado">Cerro Colorado</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-cayma">Cayma</a>
+                    <a href="/electricista-cayma">Cayma</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-yanahuara">Yanahuara</a>
+                    <a href="/electricista-yanahuara">Yanahuara</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-paucarpata">Paucarpata</a>
+                    <a href="/electricista-paucarpata">Paucarpata</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-jose-luis-bustamante-y-rivero">J.L. Bustamante y Rivero</a>
+                    <a href="/electricista-jose-luis-bustamante-y-rivero">J.L. Bustamante y Rivero</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-cercado-arequipa">Cercado</a>
+                    <a href="/electricista-cercado-arequipa">Cercado</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-mariano-melgar">Mariano Melgar</a>
+                    <a href="/electricista-mariano-melgar">Mariano Melgar</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-alto-selva-alegre">Alto Selva Alegre</a>
+                    <a href="/electricista-alto-selva-alegre">Alto Selva Alegre</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-miraflores-arequipa">Miraflores</a>
+                    <a href="/electricista-miraflores-arequipa">Miraflores</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-sachaca">Sachaca</a>
+                    <a href="/electricista-sachaca">Sachaca</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-jacobo-hunter">Jacobo Hunter</a>
+                    <a href="/electricista-jacobo-hunter">Jacobo Hunter</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="luces-de-emergencia-arequipa">Luces de Emergencia</a>
+                    <a href="/luces-de-emergencia-arequipa">Luces de Emergencia</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="electricista-obras-civiles-arequipa">Constructoras</a>
+                    <a href="/electricista-obras-civiles-arequipa">Constructoras</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="cableado-electrico-arequipa">Cableado Eléctrico</a>
+                    <a href="/cableado-electrico-arequipa">Cableado Eléctrico</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
-                    <a href="instalacion-extractores-arequipa">Extractores</a>
+                    <a href="/instalacion-extractores-arequipa">Extractores</a>
                     <span class="footer-sep" aria-hidden="true">·</span>
                     <a href="https://www.facebook.com/QuillaElectricArequipa" target="_blank" rel="noopener">Facebook</a>
                     <span class="footer-sep" aria-hidden="true">·</span>

@@ -32,3 +32,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .env
+
+# Auditorías SEO locales (datos de rastreo)
+quillaelectric.com-audit/
