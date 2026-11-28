@@ -1159,6 +1159,18 @@ details[open] summary::after {
     margin-bottom: 0 !important;
 }
 
+.direct-contact-hint a {
+    color: var(--accent-yellow);
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.quienes-content a {
+    color: var(--accent-amber);
+    font-weight: 700;
+    word-break: break-all;
+}
+
 /* Footer */
 footer {
     padding: 2.5rem 0;
@@ -1178,6 +1190,23 @@ footer {
     font-size: 0.95rem;
     color: #cbd5e1;
     margin-top: 0.4rem;
+}
+
+.footer-datos {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    margin-top: 0.4rem;
+}
+
+.footer-datos a {
+    color: var(--accent-yellow);
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.footer-datos a:hover {
+    text-decoration: underline;
 }
 
 .disclaimer {
