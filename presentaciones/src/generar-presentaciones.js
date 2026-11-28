@@ -50,6 +50,26 @@ div[style*="height:"] > .photo { height: 100%; }
 .qr { background: #fff; border-radius: 3mm; padding: 2.5mm; width: 44mm; text-align: center; color: #0f172a; font-size: 9pt; font-weight: 700; }
 .qr img { width: 39mm; height: 39mm; display: block; margin: 0 auto 1mm; }
 .note { font-size: 9pt; color: #64748b; }
+.panel { border-radius: 5mm; padding: 9mm; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 5mm; }
+.panel.amber { background: linear-gradient(145deg, #f59e0b, #fbbf24); color: #0f172a; }
+.panel.light { background: #f8fafc; border: 0.4mm solid #cbd5e1; }
+.panel.dark { background: #1e293b; color: #fff; }
+.panel h3 { font-size: 16pt; line-height: 1.2; }
+.panel .big { font-size: 24pt; font-weight: 800; letter-spacing: .3pt; white-space: nowrap; }
+.panel .row { display: flex; align-items: center; gap: 5mm; }
+.panel .qrbox { background: #fff; border-radius: 3mm; padding: 2mm; width: 34mm; height: 34mm; flex: 0 0 auto; }
+.panel .qrbox img { width: 100%; height: 100%; display: block; }
+.badges { display: flex; flex-wrap: wrap; gap: 2.5mm; }
+.badge { background: #0f172a; color: #fff; border-radius: 20mm; padding: 1.6mm 4mm; font-size: 10pt; font-weight: 700; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.fact { background: #0f172a; color: #fff; border-radius: 4mm; padding: 5mm 6mm; display: flex; align-items: center; gap: 4mm; }
+.fact .n { font-size: 26pt; font-weight: 800; color: #f59e0b; line-height: 1; white-space: nowrap; }
+.fact .t { font-size: 11pt; line-height: 1.3; color: #e2e8f0; }
+.nolist { list-style: none; } .nolist li { font-size: 12pt; line-height: 1.45; padding-left: 8mm; position: relative; margin-bottom: 3.2mm; }
+.nolist li::before { content: "✕"; position: absolute; left: 0; color: #f87171; font-weight: 800; }
+.datos { width: 100%; border-collapse: collapse; font-size: 11.5pt; }
+.datos td { padding: 2.6mm 0; border-bottom: 0.3mm solid #334155; vertical-align: top; }
+.datos td:first-child { color: #f59e0b; font-weight: 700; width: 38%; padding-right: 4mm; }
 `;
 
 // Logo de la web (casita + rayo) como SVG en línea: casita azul marino en fondo claro y blanca en fondo oscuro.
@@ -75,7 +95,11 @@ const page = (title, slides) => `<!DOCTYPE html><html lang="es-PE"><head><meta c
         <p class="lead">Somos el <b style="color:#fff">Equipo Quilla</b>, técnicos electricistas especializados en Arequipa. Te explicamos el trabajo y conversamos el precio <b style="color:#fff">antes de empezar</b>.</p>
         <ul class="check"><li>Garantía en cada trabajo</li><li>Boleta y factura · RUC 10775739245</li><li>Lunes a sábado, atención 24 horas</li></ul>
       </div>
-      <img class="photo" src="${IMG('luces-emergencia.webp')}" alt="">
+      <div class="panel amber">
+        <h3 style="font-size:20pt">Cuéntanos qué necesitas y te cotizamos gratis</h3>
+        <div class="row"><div class="qrbox"><img src="${qWaServ}" alt=""></div><div><div style="font-size:10.5pt;font-weight:700">Escanea y escríbenos</div><div class="big">902 330 555</div><div style="font-size:10.5pt">WhatsApp y llamadas</div></div></div>
+        <div class="badges"><span class="badge">🛡️ Garantía</span><span class="badge">🧾 Boleta y factura</span><span class="badge">🕐 Lun–Sáb 24 h</span></div>
+      </div>
     </div>
     ${band(1, T1, true)}</section>`);
 
@@ -95,10 +119,10 @@ const page = (title, slides) => `<!DOCTYPE html><html lang="es-PE"><head><meta c
         <div class="card"><div class="ic">🔌</div><h3>Buenos materiales</h3><p>Marcas reconocidas como Indeco, Schneider y Bticino.</p></div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:8mm;height:44mm">
-      <img class="photo" src="${IMG('cableado-casa.webp')}" alt="">
-      <img class="photo" src="${IMG('iluminacion-led.webp')}" alt="">
-      <img class="photo" src="${IMG('tablero-industrial.webp')}" alt="" style="object-position:center 35%">
+    <div class="facts" style="margin-top:9mm">
+      <div class="fact"><div class="n">6</div><div class="t">servicios eléctricos especializados</div></div>
+      <div class="fact"><div class="n">11</div><div class="t">distritos de Arequipa con atención a domicilio</div></div>
+      <div class="fact"><div class="n">24 h</div><div class="t">de lunes a sábado para emergencias</div></div>
     </div>
     ${band(2, T1)}</section>`);
 
@@ -127,9 +151,13 @@ const page = (title, slides) => `<!DOCTYPE html><html lang="es-PE"><head><meta c
     ${logo('Cómo trabajamos')}
     <h2 style="margin-top:7mm">Así trabajamos, <span class="y">paso a paso</span></h2>
     <div class="grid g4" style="margin-top:8mm">${steps.map(([t, p], i) => `<div class="card"><div class="step"><div class="num">${i + 1}</div><div><h3>${t}</h3><p>${p}</p></div></div></div>`).join('')}</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:8mm;height:56mm">
-      <img class="photo" src="${IMG('tablero-industrial.webp')}" alt="" style="object-position:center 35%">
-      <img class="photo" src="${IMG('cableado-casa.webp')}" alt="">
+    <div class="panel light" style="margin-top:8mm;height:auto;padding:7mm 9mm">
+      <h3>📲 Para cotizarte rápido, envíanos por WhatsApp:</h3>
+      <div class="grid g3" style="gap:5mm">
+        <div><b>1. Fotos del lugar</b><p class="note" style="font-size:10.5pt;color:#334155">Del tablero, el tomacorriente o la zona donde está el problema o el trabajo.</p></div>
+        <div><b>2. Tu distrito</b><p class="note" style="font-size:10.5pt;color:#334155">Para coordinar la visita y el horario de llegada.</p></div>
+        <div><b>3. Qué pasa o qué necesitas</b><p class="note" style="font-size:10.5pt;color:#334155">Por ejemplo: «salta la llave», «quiero 3 tomacorrientes» o «necesito luces de emergencia».</p></div>
+      </div>
     </div>
     ${band(4, T1)}</section>`);
 
@@ -147,9 +175,15 @@ const page = (title, slides) => `<!DOCTYPE html><html lang="es-PE"><head><meta c
           <li><b style="color:#fff">Garantía</b> en todo trabajo y comprobante de pago.</li>
         </ul>
       </div>
-      <div class="grid" style="grid-template-rows:1fr 1fr;gap:6mm;height:118mm">
-        <img class="photo" src="${IMG('iluminacion-led.webp')}" alt="">
-        <img class="photo" src="${IMG('luces-emergencia.webp')}" alt="" style="object-position:center 30%">
+      <div class="panel dark" style="height:118mm">
+        <h3 style="color:#f59e0b">Lo que nunca vas a encontrar con nosotros</h3>
+        <ul class="nolist">
+          <li>Materiales de mala calidad o sin marca.</li>
+          <li>Intermediarios que encarecen el servicio.</li>
+          <li>Trabajos sin explicar o «arreglos» que no resuelven la causa.</li>
+          <li>Cables sueltos o empalmes ocultos sin canalizar.</li>
+          <li>Trabajos sin comprobante de pago.</li>
+        </ul>
       </div>
     </div>
     ${band(5, T1, true)}</section>`);
@@ -206,7 +240,11 @@ const page = (title, slides) => `<!DOCTYPE html><html lang="es-PE"><head><meta c
         <p class="lead">Nos encargamos de la <b style="color:#fff">parte eléctrica final</b> de edificios y departamentos, y entregamos cada unidad <b style="color:#fff">probada y funcionando</b>.</p>
         <ul class="check"><li>Cotización a partir de tus planos</li><li>Boleta y factura · RUC 10775739245</li><li>Garantía en cada trabajo</li></ul>
       </div>
-      <img class="photo" src="${IMG('tablero-industrial.webp')}" alt="" style="object-position:center 35%">
+      <div class="panel amber">
+        <h3 style="font-size:20pt">Envíanos tus planos y te preparamos una cotización clara</h3>
+        <div class="row"><div class="qrbox"><img src="${qWaObra}" alt=""></div><div><div style="font-size:10.5pt;font-weight:700">Escanea y escríbenos</div><div class="big">902 330 555</div><div style="font-size:10.5pt">WhatsApp y llamadas</div></div></div>
+        <div class="badges"><span class="badge">🛡️ Garantía</span><span class="badge">🧾 Boleta y factura</span><span class="badge">🕐 Lun–Sáb 24 h</span></div>
+      </div>
     </div>
     ${band(1, T2, true)}</section>`);
 
@@ -268,7 +306,17 @@ const page = (title, slides) => `<!DOCTYPE html><html lang="es-PE"><head><meta c
           <li><b style="color:#fff">Disponibilidad</b> de lunes a sábado.</li>
         </ul>
       </div>
-      <div style="height:130mm"><img class="photo" src="${IMG('cableado-casa.webp')}" alt=""></div>
+      <div class="panel dark" style="height:130mm;justify-content:flex-start">
+        <h3 style="color:#f59e0b">Datos para tu registro de proveedores</h3>
+        <table class="datos">
+          <tr><td>Nombre comercial</td><td>Quilla Electric · Equipo Quilla</td></tr>
+          <tr><td>RUC</td><td>10775739245</td></tr>
+          <tr><td>Comprobantes</td><td>Boleta y factura</td></tr>
+          <tr><td>Especialidad</td><td>Instalaciones eléctricas y acabados eléctricos</td></tr>
+          <tr><td>Zona</td><td>Arequipa metropolitana</td></tr>
+          <tr><td>Contacto</td><td>902 330 555 (WhatsApp)<br>quillaelectric525@gmail.com</td></tr>
+        </table>
+      </div>
     </div>
     ${band(5, T2, true)}</section>`);
 

@@ -40,6 +40,26 @@ div[style*="height:"] > .photo { height: 100%; }
 .qr { background: #fff; border-radius: 3mm; padding: 2.5mm; width: 44mm; text-align: center; color: #0f172a; font-size: 9pt; font-weight: 700; }
 .qr img { width: 39mm; height: 39mm; display: block; margin: 0 auto 1mm; }
 .note { font-size: 9pt; color: #64748b; }
+.panel { border-radius: 5mm; padding: 9mm; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 5mm; }
+.panel.amber { background: linear-gradient(145deg, #f59e0b, #fbbf24); color: #0f172a; }
+.panel.light { background: #f8fafc; border: 0.4mm solid #cbd5e1; }
+.panel.dark { background: #1e293b; color: #fff; }
+.panel h3 { font-size: 16pt; line-height: 1.2; }
+.panel .big { font-size: 24pt; font-weight: 800; letter-spacing: .3pt; white-space: nowrap; }
+.panel .row { display: flex; align-items: center; gap: 5mm; }
+.panel .qrbox { background: #fff; border-radius: 3mm; padding: 2mm; width: 34mm; height: 34mm; flex: 0 0 auto; }
+.panel .qrbox img { width: 100%; height: 100%; display: block; }
+.badges { display: flex; flex-wrap: wrap; gap: 2.5mm; }
+.badge { background: #0f172a; color: #fff; border-radius: 20mm; padding: 1.6mm 4mm; font-size: 10pt; font-weight: 700; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.fact { background: #0f172a; color: #fff; border-radius: 4mm; padding: 5mm 6mm; display: flex; align-items: center; gap: 4mm; }
+.fact .n { font-size: 26pt; font-weight: 800; color: #f59e0b; line-height: 1; white-space: nowrap; }
+.fact .t { font-size: 11pt; line-height: 1.3; color: #e2e8f0; }
+.nolist { list-style: none; } .nolist li { font-size: 12pt; line-height: 1.45; padding-left: 8mm; position: relative; margin-bottom: 3.2mm; }
+.nolist li::before { content: "✕"; position: absolute; left: 0; color: #f87171; font-weight: 800; }
+.datos { width: 100%; border-collapse: collapse; font-size: 11.5pt; }
+.datos td { padding: 2.6mm 0; border-bottom: 0.3mm solid #334155; vertical-align: top; }
+.datos td:first-child { color: #f59e0b; font-weight: 700; width: 38%; padding-right: 4mm; }
 </style></head><body><section class="slide navy">
     <div class="logo big"><svg class="mark" viewBox="0 0 100 100" width="30mm" height="30mm" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 L50 10 L90 50 M25 35 V85 H75 V35" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35 L38 65 H55 L45 92 L72 55 H55 Z" fill="#FFD700"/></svg><div><div class="n">Quilla Electric</div><div class="s">Electricistas en Arequipa</div></div></div>
     <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12mm;margin-top:8mm;height:124mm">
@@ -49,7 +69,11 @@ div[style*="height:"] > .photo { height: 100%; }
         <p class="lead">Somos el <b style="color:#fff">Equipo Quilla</b>, técnicos electricistas especializados en Arequipa. Te explicamos el trabajo y conversamos el precio <b style="color:#fff">antes de empezar</b>.</p>
         <ul class="check"><li>Garantía en cada trabajo</li><li>Boleta y factura · RUC 10775739245</li><li>Lunes a sábado, atención 24 horas</li></ul>
       </div>
-      <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/luces-emergencia.webp" alt="">
+      <div class="panel amber">
+        <h3 style="font-size:20pt">Cuéntanos qué necesitas y te cotizamos gratis</h3>
+        <div class="row"><div class="qrbox"><img src="data:image/png;base64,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" alt=""></div><div><div style="font-size:10.5pt;font-weight:700">Escanea y escríbenos</div><div class="big">902 330 555</div><div style="font-size:10.5pt">WhatsApp y llamadas</div></div></div>
+        <div class="badges"><span class="badge">🛡️ Garantía</span><span class="badge">🧾 Boleta y factura</span><span class="badge">🕐 Lun–Sáb 24 h</span></div>
+      </div>
     </div>
     <div class="band"><span style="display:flex;align-items:center;gap:2mm"><svg class="mark" viewBox="0 0 100 100" width="5.5mm" height="5.5mm" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 L50 10 L90 50 M25 35 V85 H75 V35" fill="none" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35 L38 65 H55 L45 92 L72 55 H55 Z" fill="#FFD700"/></svg><span><b>Quilla Electric</b> · Equipo Quilla · RUC 10775739245</span></span><span>WhatsApp 902 330 555 · quillaelectric.com · 1/7</span></div></section>
 <section class="slide">
@@ -68,10 +92,10 @@ div[style*="height:"] > .photo { height: 100%; }
         <div class="card"><div class="ic">🔌</div><h3>Buenos materiales</h3><p>Marcas reconocidas como Indeco, Schneider y Bticino.</p></div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:8mm;height:44mm">
-      <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/cableado-casa.webp" alt="">
-      <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/iluminacion-led.webp" alt="">
-      <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/tablero-industrial.webp" alt="" style="object-position:center 35%">
+    <div class="facts" style="margin-top:9mm">
+      <div class="fact"><div class="n">6</div><div class="t">servicios eléctricos especializados</div></div>
+      <div class="fact"><div class="n">11</div><div class="t">distritos de Arequipa con atención a domicilio</div></div>
+      <div class="fact"><div class="n">24 h</div><div class="t">de lunes a sábado para emergencias</div></div>
     </div>
     <div class="band"><span style="display:flex;align-items:center;gap:2mm"><svg class="mark" viewBox="0 0 100 100" width="5.5mm" height="5.5mm" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 L50 10 L90 50 M25 35 V85 H75 V35" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35 L38 65 H55 L45 92 L72 55 H55 Z" fill="#FFD700"/></svg><span><b>Quilla Electric</b> · Equipo Quilla · RUC 10775739245</span></span><span>WhatsApp 902 330 555 · quillaelectric.com · 2/7</span></div></section>
 <section class="slide">
@@ -84,9 +108,13 @@ div[style*="height:"] > .photo { height: 100%; }
     <div class="logo"><svg class="mark" viewBox="0 0 100 100" width="15mm" height="15mm" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 L50 10 L90 50 M25 35 V85 H75 V35" fill="none" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35 L38 65 H55 L45 92 L72 55 H55 Z" fill="#FFD700"/></svg><div><div class="n">Quilla Electric</div><div class="s">Cómo trabajamos</div></div></div>
     <h2 style="margin-top:7mm">Así trabajamos, <span class="y">paso a paso</span></h2>
     <div class="grid g4" style="margin-top:8mm"><div class="card"><div class="step"><div class="num">1</div><div><h3>Nos escribes</h3><p>Por WhatsApp, llamada o correo. Mándanos fotos del lugar y tu distrito.</p></div></div></div><div class="card"><div class="step"><div class="num">2</div><div><h3>Cotización gratis</h3><p>Te decimos qué hace falta y conversamos el precio antes de empezar. Si es necesario, visitamos el lugar.</p></div></div></div><div class="card"><div class="step"><div class="num">3</div><div><h3>Trabajo ordenado</h3><p>Llegamos puntuales, protegemos tu espacio y te explicamos lo que hacemos.</p></div></div></div><div class="card"><div class="step"><div class="num">4</div><div><h3>Prueba y garantía</h3><p>Probamos todo antes de irnos, te entregamos boleta o factura y el trabajo queda con garantía.</p></div></div></div></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:8mm;height:56mm">
-      <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/tablero-industrial.webp" alt="" style="object-position:center 35%">
-      <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/cableado-casa.webp" alt="">
+    <div class="panel light" style="margin-top:8mm;height:auto;padding:7mm 9mm">
+      <h3>📲 Para cotizarte rápido, envíanos por WhatsApp:</h3>
+      <div class="grid g3" style="gap:5mm">
+        <div><b>1. Fotos del lugar</b><p class="note" style="font-size:10.5pt;color:#334155">Del tablero, el tomacorriente o la zona donde está el problema o el trabajo.</p></div>
+        <div><b>2. Tu distrito</b><p class="note" style="font-size:10.5pt;color:#334155">Para coordinar la visita y el horario de llegada.</p></div>
+        <div><b>3. Qué pasa o qué necesitas</b><p class="note" style="font-size:10.5pt;color:#334155">Por ejemplo: «salta la llave», «quiero 3 tomacorrientes» o «necesito luces de emergencia».</p></div>
+      </div>
     </div>
     <div class="band"><span style="display:flex;align-items:center;gap:2mm"><svg class="mark" viewBox="0 0 100 100" width="5.5mm" height="5.5mm" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 L50 10 L90 50 M25 35 V85 H75 V35" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35 L38 65 H55 L45 92 L72 55 H55 Z" fill="#FFD700"/></svg><span><b>Quilla Electric</b> · Equipo Quilla · RUC 10775739245</span></span><span>WhatsApp 902 330 555 · quillaelectric.com · 4/7</span></div></section>
 <section class="slide navy">
@@ -103,9 +131,15 @@ div[style*="height:"] > .photo { height: 100%; }
           <li><b style="color:#fff">Garantía</b> en todo trabajo y comprobante de pago.</li>
         </ul>
       </div>
-      <div class="grid" style="grid-template-rows:1fr 1fr;gap:6mm;height:118mm">
-        <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/iluminacion-led.webp" alt="">
-        <img class="photo" src="file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/img/luces-emergencia.webp" alt="" style="object-position:center 30%">
+      <div class="panel dark" style="height:118mm">
+        <h3 style="color:#f59e0b">Lo que nunca vas a encontrar con nosotros</h3>
+        <ul class="nolist">
+          <li>Materiales de mala calidad o sin marca.</li>
+          <li>Intermediarios que encarecen el servicio.</li>
+          <li>Trabajos sin explicar o «arreglos» que no resuelven la causa.</li>
+          <li>Cables sueltos o empalmes ocultos sin canalizar.</li>
+          <li>Trabajos sin comprobante de pago.</li>
+        </ul>
       </div>
     </div>
     <div class="band"><span style="display:flex;align-items:center;gap:2mm"><svg class="mark" viewBox="0 0 100 100" width="5.5mm" height="5.5mm" xmlns="http://www.w3.org/2000/svg"><path d="M10 50 L50 10 L90 50 M25 35 V85 H75 V35" fill="none" stroke="#0F172A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 35 L38 65 H55 L45 92 L72 55 H55 Z" fill="#FFD700"/></svg><span><b>Quilla Electric</b> · Equipo Quilla · RUC 10775739245</span></span><span>WhatsApp 902 330 555 · quillaelectric.com · 5/7</span></div></section>
