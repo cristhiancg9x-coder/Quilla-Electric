@@ -30,6 +30,8 @@
 | 28-11-2026 | `8ea6f3d` | Según Search Console: bloque «Más servicios en [distrito]» en los 11 distritos y 3 preguntas frecuentes nuevas en Cercado y Cayma. |
 | 28-11-2026 | `ebd8cc2` | Presentaciones PDF (servicios y constructoras) con el logo de la web. PDF de constructoras descargable desde su página. |
 | 28-11-2026 | `22dfebc` | Presentaciones sin fotos: tarjeta de contacto con QR y bloques de transparencia. PDF de la web actualizado (175 KB). |
+| 30-11-2026 | `a2956ce` | Favicon: `favicon.ico` con 16/32/48 px y `img/favicon.svg` con fondo blanco. |
+| 03-12-2026 | (este commit) | **Fotos reales de obra**: nueva foto de tablero (`tablero-distribucion-arequipa.webp`) en 15 páginas; 6 fotos nuevas en la galería de la portada; galería «Trabajos realizados en edificios» con 5 fotos en constructoras (sin videos, por decisión del dueño). |
 
 Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirmaciones falsas (pozo, INDECI, certificados) y fijado el horario lun–sáb 24 h; `54a091d` (22-11-2026) migró a quillaelectric.com.
 
@@ -64,7 +66,7 @@ Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirma
 | `scripts/` | Google Apps Script del formulario y optimizador de imágenes | **No** |
 | `quillaelectric.com-audit/` | Informes de auditoría (además en `.gitignore`: solo local) | **No** |
 
-**Versionado de recursos:** al cambiar `style.css` o `app.js`, subir el número en todas las páginas (`style.css?v=8`, `app.js?v=4` al 28-11-2026) para que los navegadores no usen la copia vieja.
+**Versionado de recursos:** al cambiar `style.css` o `app.js`, subir el número en todas las páginas (`style.css?v=9`, `app.js?v=4` al 03-12-2026). **Imágenes:** `/img/` se guarda en caché un año; para cambiar una foto, usar un **nombre de archivo nuevo**, no sobrescribir la antigua para que los navegadores no usen la copia vieja.
 
 ---
 
@@ -108,7 +110,7 @@ Lista de comprobación antes de cada `git push`:
 2. Ficha de Google: solo el 902 330 555, categoría «Electricista», servicios, zona de servicio y fotos reales.
 3. Confirmar con SUNAT si puede emitir factura.
 4. Directorios con datos idénticos: Páginas Amarillas Perú, Bing Places, Apple Business Connect.
-5. Fotos reales del equipo y de trabajos (sobre todo extractores, Cayma y Cerro Colorado).
+5. Más fotos reales: del equipo y de extractores (ya hay 9 fotos de obra, desde el 03-12-2026).
 6. Exportar Search Console → Rendimiento a **finales de diciembre de 2026** y comparar con la sección 1.
 
 **De código (cuando haya material):**

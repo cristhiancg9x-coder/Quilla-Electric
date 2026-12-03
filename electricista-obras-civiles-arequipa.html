@@ -32,7 +32,7 @@
     <meta name="twitter:description" content="Electricistas para acabados de obra en Arequipa: tomacorrientes, luminarias, luces de emergencia, extractores y tableros en edificios. Cotización por planos.">
     <meta name="twitter:image" content="https://www.quillaelectric.com/img/og-cover.jpg">
 
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 
     <!-- Schema.org (JSON-LD) -->
     <script type="application/ld+json">
@@ -300,7 +300,7 @@
                 <h2>Otros servicios eléctricos para obras y empresas</h2>
                 <div class="servicios-grid">
                     <article class="servicio-card">
-                        <img src="img/tablero-industrial.webp" alt="Tablero eléctrico de distribución armado para un edificio en Arequipa" loading="lazy" decoding="async" width="563" height="1000">
+                        <img src="img/tablero-distribucion-arequipa.webp" alt="Tablero eléctrico de distribución armado para un edificio en Arequipa" loading="lazy" decoding="async" width="750" height="1000">
                         <div class="servicio-body">
                             <h3>Tableros de Distribución</h3>
                             <p>Armado y conexión de tableros generales, de departamentos y de áreas comunes, con llaves termomagnéticas y diferenciales.</p>
@@ -323,6 +323,46 @@
                             <a href="https://wa.me/51902330555?text=Hola%20Quilla%20Electric,%20quiero%20cotizar%20instalacion%20provisional%20de%20obra." class="service-link" target="_blank" rel="noopener">Cotizar provisional →</a>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trabajos realizados -->
+        <section id="proyectos" class="galeria-section">
+            <div class="container">
+                <h2>Trabajos realizados en edificios</h2>
+                <p class="section-desc">Fotos reales de nuestras instalaciones en obra: tableros, canalización, iluminación de áreas comunes y acabados eléctricos. Haz clic en una foto para ampliarla.</p>
+                <div class="galeria-grid">
+                    <figure class="galeria-item">
+                        <button type="button" class="galeria-trigger" data-caption="Tablero de distribución con interruptor general, barras de cobre y diferenciales de 30 mA" aria-label="Ampliar foto: Tablero de distribución · Edificio">
+                            <img src="img/tablero-distribucion-diferenciales-arequipa.webp" alt="Tablero de distribución con interruptor general, barras y diferenciales de 30 mA en Arequipa" loading="lazy" decoding="async" width="750" height="1000">
+                        </button>
+                        <figcaption>Tablero de distribución · Edificio</figcaption>
+                    </figure>
+                    <figure class="galeria-item">
+                        <button type="button" class="galeria-trigger" data-caption="Tableros eléctricos y canalización con tubería EMT en el sótano de un edificio" aria-label="Ampliar foto: Tableros y tubería EMT · Edificio">
+                            <img src="img/tableros-electricos-sotano-edificio-arequipa.webp" alt="Tableros eléctricos y tubería metálica EMT instalados en el sótano de un edificio en Arequipa" loading="lazy" decoding="async" width="750" height="1000">
+                        </button>
+                        <figcaption>Tableros y tubería EMT · Edificio</figcaption>
+                    </figure>
+                    <figure class="galeria-item">
+                        <button type="button" class="galeria-trigger" data-caption="Iluminación LED y luces de emergencia en el estacionamiento de un edificio" aria-label="Ampliar foto: Iluminación de estacionamiento · Edificio">
+                            <img src="img/iluminacion-estacionamiento-edificio-arequipa.webp" alt="Iluminación LED y luces de emergencia en el estacionamiento de un edificio en Arequipa" loading="lazy" decoding="async" width="1000" height="750">
+                        </button>
+                        <figcaption>Iluminación de estacionamiento · Edificio</figcaption>
+                    </figure>
+                    <figure class="galeria-item">
+                        <button type="button" class="galeria-trigger" data-caption="Luminarias LED empotradas en el techo de un área social, en etapa de acabados" aria-label="Ampliar foto: Luminarias empotradas · Área social">
+                            <img src="img/luminarias-empotradas-techo-arequipa.webp" alt="Luminarias LED empotradas en el techo de un área social en Arequipa" loading="lazy" decoding="async" width="1000" height="875">
+                        </button>
+                        <figcaption>Luminarias empotradas · Área social</figcaption>
+                    </figure>
+                    <figure class="galeria-item">
+                        <button type="button" class="galeria-trigger" data-caption="Luces LED empotradas en las vigas de una pérgola" aria-label="Ampliar foto: Luces en pérgola · Terraza">
+                            <img src="img/luces-empotradas-pergola-arequipa.webp" alt="Luces LED empotradas en las vigas de una pérgola en Arequipa" loading="lazy" decoding="async" width="1000" height="933">
+                        </button>
+                        <figcaption>Luces en pérgola · Terraza</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
@@ -512,6 +552,14 @@
     <button id="btn-top" class="btn-top" type="button" aria-label="Volver arriba" hidden>
         <svg class="icon-svg" width="20" height="20"><use href="#icon-arrow-up"/></svg>
     </button>
+
+    <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+        <div class="lightbox-content">
+            <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+            <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Imagen ampliada de trabajo eléctrico">
+            <p id="lightbox-caption"></p>
+        </div>
+    </div>
 
     <script src="app.js?v=4" defer></script>
 </body>
