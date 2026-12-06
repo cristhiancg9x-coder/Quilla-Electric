@@ -63,6 +63,7 @@ Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirma
 | `vercel.json` | Redirecciones, caché y cabeceras de seguridad | Configuración |
 | `docs/` | Este registro, contexto del negocio, plan de palabras clave | **No** |
 | `presentaciones/` | PDFs y su generador | **No** |
+| `tarjetas/` | Tarjeta de presentación (PDF) y su generador | **No** |
 | `scripts/` | Google Apps Script del formulario y optimizador de imágenes | **No** |
 | `quillaelectric.com-audit/` | Informes de auditoría (además en `.gitignore`: solo local) | **No** |
 
@@ -100,6 +101,15 @@ Lista de comprobación antes de cada `git push`:
      ```
      (repetir con `constructoras`).
 - Actualmente **no llevan fotos** (decisión del dueño). Cuando haya fotos reales de trabajos, se pueden volver a añadir.
+
+---
+
+## 6b. Tarjeta de presentación
+
+- **Formato:** 9 × 5,5 cm horizontal (estándar en Perú), frente azul marino con logo y WhatsApp; reverso con los 6 servicios, QR a WhatsApp (mensaje «tengo su tarjeta…») y Garantía · Boleta y factura · Lun–Sáb 24 h.
+- **Archivos:** `tarjetas/Quilla-Electric-tarjeta-imprenta.pdf` (2 pág. de 96 × 61 mm: 3 mm de sangrado por lado, para la imprenta) y `tarjetas/Quilla-Electric-tarjetas-hoja-A4.pdf` (10 por hoja con marcas de corte; reverso en espejo para doble cara, volteo por borde largo).
+- **Cómo regenerarla:** `cd tarjetas/src` → `npm install` → `node generar-tarjetas.js` → imprimir `tarjeta-imprenta.html` y `tarjeta-hoja-a4.html` a PDF con Edge (mismo comando que las presentaciones).
+- Si cambia el teléfono, los servicios o «boleta y factura» (pendiente 7), regenerarla.
 
 ---
 
