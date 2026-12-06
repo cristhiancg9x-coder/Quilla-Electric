@@ -62,10 +62,10 @@ Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirma
 | `404.html` | Página de error (noindex) | Sí |
 | `vercel.json` | Redirecciones, caché y cabeceras de seguridad | Configuración |
 | `docs/` | Este registro, contexto del negocio, plan de palabras clave | **No** |
-| `presentaciones/` | PDFs y su generador | **No** |
-| `tarjetas/` | Tarjeta de presentación (PDF) y su generador | **No** |
 | `scripts/` | Google Apps Script del formulario y optimizador de imágenes | **No** |
-| `quillaelectric.com-audit/` | Informes de auditoría (además en `.gitignore`: solo local) | **No** |
+| `raw_assets/` | Fotos originales (solo local, en `.gitignore`) | **No** |
+
+**Fuera de este repositorio** (desde el 06-12-2026): presentaciones, tarjetas, videos y auditorías SEO están en `C:\PROYECTOS\QUILLA-ELECTRIC\marketing\` (ver su `LEEME.md`).
 
 **Versionado de recursos:** al cambiar `style.css` o `app.js`, subir el número en todas las páginas (`style.css?v=9`, `app.js?v=4` al 03-12-2026). **Imágenes:** `/img/` se guarda en caché un año; para cambiar una foto, usar un **nombre de archivo nuevo**, no sobrescribir la antigua para que los navegadores no usen la copia vieja.
 
@@ -90,6 +90,7 @@ Lista de comprobación antes de cada `git push`:
 
 ## 6. Presentaciones PDF
 
+- **Carpeta:** `QUILLA-ELECTRIC\marketing\presentaciones\` (fuera de este repo). El generador toma las fotos de `QUILLA-ELECTRIC\web\img`.
 - **Archivos:** `presentaciones/Quilla-Electric-presentacion-servicios.pdf` (7 pág.) y `presentaciones/Quilla-Electric-presentacion-constructoras.pdf` (6 pág.).
 - **Copia pública:** `descargas/quilla-electric-presentacion-constructoras.pdf`, enlazada desde la página de constructoras. Si cambia el PDF, **copiarlo también aquí** y actualizar el tamaño en el texto del enlace.
 - **Cómo regenerarlas:**
@@ -97,7 +98,7 @@ Lista de comprobación antes de cada `git push`:
   2. `node generar-presentaciones.js` → crea los HTML en `presentaciones/src/`.
   3. Imprimir a PDF con Microsoft Edge:
      ```
-     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf="C:\PROYECTOS\QUILLA-ELECTRIC-WEB\presentaciones\Quilla-Electric-presentacion-servicios.pdf" "file:///C:/PROYECTOS/QUILLA-ELECTRIC-WEB/presentaciones/src/presentacion-servicios.html"
+     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf="C:\PROYECTOS\QUILLA-ELECTRIC\marketing\presentaciones\Quilla-Electric-presentacion-servicios.pdf" "file:///C:/PROYECTOS/QUILLA-ELECTRIC/marketing/presentaciones/src/presentacion-servicios.html"
      ```
      (repetir con `constructoras`).
 - Actualmente **no llevan fotos** (decisión del dueño). Cuando haya fotos reales de trabajos, se pueden volver a añadir.
@@ -107,6 +108,7 @@ Lista de comprobación antes de cada `git push`:
 ## 6b. Tarjeta de presentación
 
 - **Formato:** 9 × 5,5 cm horizontal (estándar en Perú), frente azul marino con logo y WhatsApp; reverso con los 6 servicios, QR a WhatsApp (mensaje «tengo su tarjeta…») y Garantía · Boleta y factura · Lun–Sáb 24 h.
+- **Carpeta:** `QUILLA-ELECTRIC\marketing\tarjetas\` (fuera de este repo).
 - **Archivos:** `tarjetas/Quilla-Electric-tarjeta-imprenta.pdf` (2 pág. de 96 × 61 mm: 3 mm de sangrado por lado, para la imprenta) y `tarjetas/Quilla-Electric-tarjetas-hoja-A4.pdf` (10 por hoja con marcas de corte; reverso en espejo para doble cara, volteo por borde largo).
 - **Cómo regenerarla:** `cd tarjetas/src` → `npm install` → `node generar-tarjetas.js` → imprimir `tarjeta-imprenta.html` y `tarjeta-hoja-a4.html` a PDF con Edge (mismo comando que las presentaciones).
 - Si cambia el teléfono, los servicios o «boleta y factura» (pendiente 7), regenerarla.

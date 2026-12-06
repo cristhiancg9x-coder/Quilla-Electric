@@ -1,8 +1,0 @@
-{
-  "name": "quilla-presentaciones",
-  "private": true,
-  "description": "Generador de las presentaciones PDF de Quilla Electric (no se publica en la web)",
-  "dependencies": {
-    "qrcode": "^1.5.4"
-  }
-}

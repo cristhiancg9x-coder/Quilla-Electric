@@ -1,10 +1,8 @@
 # Archivos del repositorio que no deben publicarse en la web
+# (videos, tarjetas, presentaciones y auditorías viven aparte, en ../marketing)
 scripts/
 docs/
-presentaciones/
-tarjetas/
-videos/
 raw_assets/
-quillaelectric.com-audit/
 .vscode/
 *.md
+desktop.ini

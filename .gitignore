@@ -38,3 +38,6 @@ quillaelectric.com-audit/
 
 # Dependencias de herramientas locales
 node_modules/
+
+# Windows
+desktop.ini
