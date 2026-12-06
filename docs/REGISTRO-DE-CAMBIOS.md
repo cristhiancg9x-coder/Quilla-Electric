@@ -32,6 +32,7 @@
 | 28-11-2026 | `22dfebc` | Presentaciones sin fotos: tarjeta de contacto con QR y bloques de transparencia. PDF de la web actualizado (175 KB). |
 | 30-11-2026 | `a2956ce` | Favicon: `favicon.ico` con 16/32/48 px y `img/favicon.svg` con fondo blanco. |
 | 03-12-2026 | (este commit) | **Fotos reales de obra**: nueva foto de tablero (`tablero-distribucion-arequipa.webp`) en 15 páginas; 6 fotos nuevas en la galería de la portada; galería «Trabajos realizados en edificios» con 5 fotos en constructoras (sin videos, por decisión del dueño). |
+| 06-12-2026 | (este commit) | **Videos animados en las 6 páginas de servicio**: sección «Mira este video» debajo del hero, con MP4 de 720p (~2 MB, `videos/`), portada `img/video-<servicio>.webp`, `preload="none"`, texto del video desplegable y schema `VideoObject`. CSS `.video-section`; `style.css?v=10` en todas las páginas. Los originales están en `QUILLA-ELECTRIC/marketing/videos`. |
 
 Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirmaciones falsas (pozo, INDECI, certificados) y fijado el horario lun–sáb 24 h; `54a091d` (22-11-2026) migró a quillaelectric.com.
 

@@ -1558,3 +1558,57 @@ footer {
     .hero h1 { font-size: 1.7rem; }
 }
 
+
+/* Video del servicio (páginas de servicio) */
+.video-section {
+    padding: 4.25rem 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.video-section h2 {
+    text-align: center;
+    margin-bottom: 0.85rem;
+    font-size: 2.2rem;
+    color: var(--primary-navy);
+    font-weight: 800;
+}
+
+.video-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--primary-navy);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.video-wrap video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-texto {
+    max-width: 880px;
+    margin: 1.25rem auto 0;
+    color: var(--text-muted);
+}
+
+.video-texto summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary-navy-light);
+}
+
+.video-texto p {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .video-section { padding: 3rem 0; }
+    .video-section h2 { font-size: 1.6rem; }
+    .video-wrap { border-radius: 10px; }
+}
