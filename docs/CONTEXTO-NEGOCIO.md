@@ -7,7 +7,7 @@ Documento de referencia para redactar contenido y SEO. Solo datos confirmados po
 - **RUC:** 10775739245 · Emite boleta y factura (pendiente confirmar con SUNAT si el régimen permite factura).
 - **Teléfono / WhatsApp:** +51 902 330 555 (único número vigente; no publicar ningún otro número).
 - **Correo:** quillaelectric525@gmail.com
-- **Redes:** Facebook QuillaElectricArequipa · Instagram @quilla_electric · Ficha de Google (kgmid /g/11mrrqlfrd)
+- **Redes:** Facebook QuillaElectricArequipa · Instagram @quillaelectric · Ficha de Google (kgmid /g/11mrrqlfrd)
 - **Web:** https://www.quillaelectric.com (el dominio antiguo quillaelectric.site venció).
 - **Horario:** lunes a sábado, 24 horas (domingo no).
 - **Zona:** Arequipa metropolitana (Cerro Colorado, Cayma, Yanahuara, Paucarpata, J.L. Bustamante y Rivero, Cercado, Mariano Melgar, Alto Selva Alegre, Miraflores, Sachaca, Jacobo Hunter). Sin local de atención al público.

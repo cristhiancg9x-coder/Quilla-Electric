@@ -33,6 +33,7 @@
 | 30-11-2026 | `a2956ce` | Favicon: `favicon.ico` con 16/32/48 px y `img/favicon.svg` con fondo blanco. |
 | 03-12-2026 | (este commit) | **Fotos reales de obra**: nueva foto de tablero (`tablero-distribucion-arequipa.webp`) en 15 páginas; 6 fotos nuevas en la galería de la portada; galería «Trabajos realizados en edificios» con 5 fotos en constructoras (sin videos, por decisión del dueño). |
 | 06-12-2026 | (este commit) | **Videos animados en las 6 páginas de servicio**: sección «Mira este video» debajo del hero, con MP4 de 720p (~2 MB, `videos/`), portada `img/video-<servicio>.webp`, `preload="none"`, texto del video desplegable y schema `VideoObject`. CSS `.video-section`; `style.css?v=10` en todas las páginas. Los originales están en `QUILLA-ELECTRIC/marketing/videos`. |
+| 07-12-2026 | (este commit) | **Instagram corregido**: el enlace apuntaba a `@quilla_electric`, que es la cuenta de otra persona. Ahora va a `instagram.com/quillaelectric` (la cuenta real, la misma de la ficha de Google) en las 19 páginas, `llms.txt` y `CONTEXTO-NEGOCIO.md`. |
 
 Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirmaciones falsas (pozo, INDECI, certificados) y fijado el horario lun–sáb 24 h; `54a091d` (22-11-2026) migró a quillaelectric.com.
 
