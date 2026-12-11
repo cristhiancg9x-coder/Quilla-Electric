@@ -56,7 +56,7 @@
       ]
     },
     {
-      "source": "/img/(.*)",
+      "source": "/(img|fuentes)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

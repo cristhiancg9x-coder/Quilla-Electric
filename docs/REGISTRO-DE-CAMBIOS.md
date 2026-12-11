@@ -34,6 +34,7 @@
 | 03-12-2026 | (este commit) | **Fotos reales de obra**: nueva foto de tablero (`tablero-distribucion-arequipa.webp`) en 15 páginas; 6 fotos nuevas en la galería de la portada; galería «Trabajos realizados en edificios» con 5 fotos en constructoras (sin videos, por decisión del dueño). |
 | 06-12-2026 | (este commit) | **Videos animados en las 6 páginas de servicio**: sección «Mira este video» debajo del hero, con MP4 de 720p (~2 MB, `videos/`), portada `img/video-<servicio>.webp`, `preload="none"`, texto del video desplegable y schema `VideoObject`. CSS `.video-section`; `style.css?v=10` en todas las páginas. Los originales están en `QUILLA-ELECTRIC/marketing/videos`. |
 | 07-12-2026 | (este commit) | **Instagram corregido**: el enlace apuntaba a `@quilla_electric`, que es la cuenta de otra persona. Ahora va a `instagram.com/quillaelectric` (la cuenta real, la misma de la ficha de Google) en las 19 páginas, `llms.txt` y `CONTEXTO-NEGOCIO.md`. |
+| 11-12-2026 | (este commit) | **Rediseño visual (solo CSS)**: blanco, negro y amarillo suave; letra Figtree alojada en `/fuentes/` (20 KB, con precarga); foto real del tablero en la portada (solo en pantallas de 1000 px o más); tarjetas de servicio del mismo tamaño; distritos en lista compacta en celular; transiciones solo con CSS. `style.css` reescrita (`?v=11`). En el HTML solo cambió el `<head>` (precarga de la letra, versión y `theme-color`); textos, títulos, enlaces y schema siguen iguales. Las animaciones **no** ocultan contenido si el navegador no las admite: no volver a animar con JavaScript y opacidad 0. |
 
 Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirmaciones falsas (pozo, INDECI, certificados) y fijado el horario lun–sáb 24 h; `54a091d` (22-11-2026) migró a quillaelectric.com.
 
@@ -69,7 +70,7 @@ Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirma
 
 **Fuera de este repositorio** (desde el 06-12-2026): presentaciones, tarjetas, videos y auditorías SEO están en `C:\PROYECTOS\QUILLA-ELECTRIC\marketing\` (ver su `LEEME.md`).
 
-**Versionado de recursos:** al cambiar `style.css` o `app.js`, subir el número en todas las páginas (`style.css?v=9`, `app.js?v=4` al 03-12-2026). **Imágenes:** `/img/` se guarda en caché un año; para cambiar una foto, usar un **nombre de archivo nuevo**, no sobrescribir la antigua para que los navegadores no usen la copia vieja.
+**Versionado de recursos:** al cambiar `style.css` o `app.js`, subir el número en todas las páginas (`style.css?v=11`, `app.js?v=4` al 11-12-2026). **Imágenes y letra:** `/img/` y `/fuentes/` se guardan en caché un año; para cambiar una foto, usar un **nombre de archivo nuevo**, no sobrescribir la antigua para que los navegadores no usen la copia vieja.
 
 ---
 
