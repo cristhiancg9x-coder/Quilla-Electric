@@ -11,6 +11,18 @@ if (/^(www\.)?quillaelectric\.com$/.test(window.location.hostname)) {
     gaScript.async = true;
     gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(gaScript);
+
+    // Cuenta los toques en «WhatsApp» y «Llamar». Analytics agrega solo la página donde ocurren.
+    // No se envía ningún dato del cliente.
+    document.addEventListener('click', (e) => {
+        const enlace = e.target.closest?.('a[href]');
+        if (!enlace) return;
+        if (enlace.protocol === 'tel:') {
+            window.gtag('event', 'clic_llamar');
+        } else if (enlace.hostname === 'wa.me') {
+            window.gtag('event', 'clic_whatsapp');
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
