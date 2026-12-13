@@ -1,3 +1,18 @@
+// Google Analytics 4: solo en la web publicada (ni en local ni en vistas previas de Vercel).
+// Se carga desde aquí para no repetir la etiqueta en las 19 páginas ni frenar la portada.
+const GA_ID = 'G-KJ3L3M12Q5';
+if (/^(www\.)?quillaelectric\.com$/.test(window.location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { allow_google_signals: false });
+
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(gaScript);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // 0. Compatibilidad para desarrollo local (Live Server / localhost / file://)
     // Permite navegar con clean URLs en local sin que el servidor estático devuelva "Cannot GET"
@@ -167,7 +182,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (waUrl) {
             const waLink = document.createElement('a');
-            waLink.href = waUrl;
+            // El enlace visible va sin los datos del cliente: Analytics registra la dirección
+            // de los enlaces externos y no debe recibir nombres ni celulares.
+            waLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+            waLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open(waUrl, '_blank', 'noopener');
+            });
             waLink.target = '_blank';
             waLink.rel = 'noopener';
             waLink.className = 'lead-status-wa';
