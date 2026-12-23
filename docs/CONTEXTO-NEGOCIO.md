@@ -15,7 +15,8 @@ Documento de referencia para redactar contenido y SEO. Solo datos confirmados po
 ## Servicios (sí hacemos)
 - Cableado eléctrico nuevo y cambio de cableado en casas, departamentos y locales.
 - Luces de emergencia: instalación, mantenimiento, prueba de baterías, cambio de equipos; dejar el sistema listo para la ITSE.
-- Extractores de aire para baños y cocinas (con o sin salida al exterior; interruptor, temporizador, sensor).
+- Picado de paredes para empotrar la tubería y las cajas de los circuitos de iluminación y tomacorrientes (el resane se conversa según el trabajo). Desde el 22-12-2026 **ya no ofrecemos instalación de extractores**.
+- Promoción de fiestas: 10% de descuento en la mano de obra en trabajos cotizados hasta el 06-01-2027 (aparece en la web hasta esa fecha).
 - Tableros eléctricos: armado, cambio, interruptor diferencial, cambio de llave de cuchilla.
 - Acabados eléctricos para constructoras: cotización por departamento, piso o partida; prueba de cada punto antes de la entrega; factura.
 - Detección de fugas de corriente y cortocircuitos.

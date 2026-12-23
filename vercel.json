@@ -23,6 +23,11 @@
       ],
       "destination": "https://www.quillaelectric.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/instalacion-extractores-arequipa",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

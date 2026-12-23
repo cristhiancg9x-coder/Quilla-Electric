@@ -7,7 +7,7 @@
 
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/navidad.css?v=1';
+    css.href = '/navidad.css?v=2';
     document.head.appendChild(css);
     document.documentElement.classList.add('navidad');
 
@@ -18,7 +18,23 @@
             nieve.setAttribute('aria-hidden', 'true');
             hero.prepend(nieve);
         });
+        crearPromo();
         crearBotonMusica();
+    }
+
+    // ---------- Promoción de fiestas: 10 % en mano de obra hasta el 6 de enero ----------
+    function crearPromo() {
+        const hero = document.querySelector('.hero-content');
+        if (!hero) return;
+        const texto = encodeURIComponent('Hola Quilla Electric, quiero cotizar con la promo de Navidad y Año Nuevo (10% en mano de obra).');
+        const promo = document.createElement('aside');
+        promo.className = 'navidad-promo';
+        promo.setAttribute('aria-label', 'Promoción de Navidad y Año Nuevo');
+        promo.innerHTML =
+            '<p class="navidad-promo-titulo">🎄 Promo Navidad y Año Nuevo</p>' +
+            '<p><strong>10% de descuento en la mano de obra</strong> en los trabajos que cotices hasta el 6 de enero.</p>' +
+            '<a class="navidad-promo-boton" href="https://wa.me/51902330555?text=' + texto + '" target="_blank" rel="noopener">Pedir la promo por WhatsApp</a>';
+        hero.appendChild(promo);
     }
 
     // ---------- Música: «Jingle Bells» (dominio público) con sonido de campanas ----------

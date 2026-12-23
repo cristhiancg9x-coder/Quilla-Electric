@@ -186,3 +186,37 @@ html.navidad .btn-top {
     from { rotate: -14deg; }
     to { rotate: 14deg; }
 }
+
+/* Promoción de fiestas (va al final de la portada de cada página) */
+.navidad-promo {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 2px dashed #d62828;
+    border-radius: var(--radius-sm, 10px);
+    background: var(--paper, #ffffff);
+}
+
+.navidad-promo p {
+    margin: 0 0 0.6rem;
+    color: var(--ink, #161616);
+}
+
+.navidad-promo-titulo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #b51f1f !important;
+}
+
+.navidad-promo-boton {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-sm, 10px);
+    background: var(--green, #15803d);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navidad-promo-boton:hover {
+    filter: brightness(0.92);
+}

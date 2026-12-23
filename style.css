@@ -215,6 +215,21 @@ p {
     color: #ffffff;
 }
 
+/* Entre 1000 y 1199 px el menú completo no entraba: se junta un poco */
+@media (min-width: 1000px) and (max-width: 1199px) {
+    .menu-links {
+        gap: 1.05rem;
+    }
+
+    .menu-links a {
+        font-size: 1rem;
+    }
+
+    .btn-call-nav {
+        padding: 0.6rem 0.9rem;
+    }
+}
+
 .hamburger {
     display: none;
     flex-direction: column;
@@ -628,8 +643,8 @@ p {
     background: var(--bolt) center / auto 92px no-repeat, var(--yellow);
 }
 
-.servicios-grid:has(img) .destacada:not(:has(img)):has(a[href*="extractores"])::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23161616' stroke-width='5'%3E%3Crect x='6' y='6' width='88' height='88' rx='14'/%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Cg fill='%23161616' stroke='none'%3E%3Cpath id='a' d='M50 46c-9-6-11-17-4-25 10 1 15 12 8 25z'/%3E%3Cuse href='%23a' transform='rotate(120 50 50)'/%3E%3Cuse href='%23a' transform='rotate(240 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6'/%3E%3C/g%3E%3C/svg%3E");
+.servicios-grid:has(img) .destacada:not(:has(img)):has(a[href*="picado"])::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23161616' stroke-width='5'%3E%3Crect x='6' y='6' width='88' height='88' rx='14'/%3E%3Cpath d='M6 34h88M6 62h88M36 6v28M66 34v28M36 62v32'/%3E%3Cpath d='M50 20v62' stroke-width='9' stroke-linecap='round' stroke='%23d62828'/%3E%3C/svg%3E");
     background-size: auto 124px;
 }
 
