@@ -40,6 +40,7 @@
 | 22-12-2026 | (este commit) | **Tema de Navidad** en archivos aparte (`navidad.css` y `navidad.js?v=1`, enlazado en las 19 páginas): guirnalda de luces bajo la cabecera, gorro en el logo, nieve suave en la portada y botón «Poner música» con Jingle Bells hecho con Web Audio (sin archivo de audio, no suena solo, se detiene al cambiar de pestaña). **Se apaga solo desde el 07-01-2027**; después se pueden borrar los dos archivos y la línea `navidad.js` de cada página. Sin cambios en textos, SEO ni `style.css`. Respeta «reducir movimiento». |
 | 22-12-2026 | (este commit) | **Correcciones**: el menú ya no se sale del borde entre 1000 y 1199 px (`style.css?v=12`; botón de Bustamante y Rivero más corto). **Se quitó el servicio de extractores**: página, video y portada borrados; `/instalacion-extractores-arequipa` redirige con 301 a la portada (`vercel.json`); tarjetas, pie, schema, preguntas, formularios, `sitemap.xml` y `llms.txt` ya no lo mencionan (el texto del video de constructoras sigue diciendo «extractores» porque es lo que dice la voz). **Nueva página `/picado-de-paredes-arequipa`** (picado y canaleteo para empotrar tubería de luces y tomacorrientes) con schema `Service`, `FAQPage` y migas; ocupa el lugar de extractores en la portada, distritos, 404 y constructoras. **Promo de fiestas** (10% en mano de obra hasta el 06-01-2027) dentro de `navidad.js?v=2`, así que desaparece sola con el tema. |
 | 22-12-2026 | (este commit) | **Nueva paleta azul marino y amarillo** (`style.css?v=13`): el negro pasa a azul marino `#0f2a4a` (barra superior, títulos, botones, pie y bloque de contacto); la portada (`.hero`) ahora es azul marino con textos claros y el rayo amarillo; los fondos crema pasan a celeste muy claro `#eaf1f8`; el verde queda solo para WhatsApp. Igual que los videos y la portada de Facebook. `theme-color` a `#0f2a4a` en las 19 páginas; nieve blanca y botón de música en azul (`navidad.css?v=3`, `navidad.js?v=3`). Probado en 375/768/1024/1366 px: sin desbordes ni errores. |
+| 23-12-2026 | (este commit) | **Impresos formales con la paleta azul marino**: nuevo PDF de constructoras en `descargas/` (servicios actualizados: picado de paredes en lugar de extractores) y tamaño del enlace a 374 KB en `electricista-obras-civiles-arequipa.html`. Tarjeta, tríptico y presentaciones viven en `marketing` (secciones 6, 6b y 6c). |
 
 Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirmaciones falsas (pozo, INDECI, certificados) y fijado el horario lun–sáb 24 h; `54a091d` (22-11-2026) migró a quillaelectric.com.
 
@@ -53,7 +54,7 @@ Commits anteriores relevantes: `51ee8e8` (15-11-2026) ya había eliminado afirma
 4. **Garantía:** «Todo trabajo lo realizamos con garantía, porque somos técnicos especializados». No decir «garantía escrita» ni plazos.
 5. **Único teléfono público:** 902 330 555. No publicar ningún otro número (ni en la web ni en documentos del repositorio, que está en GitHub).
 6. **Sin reseñas, obras ni cifras inventadas.** El bloque de testimonios de la portada está comentado: activarlo solo con reseñas reales de Google.
-7. **Factura:** la web dice «boleta y factura». Pendiente de que el dueño confirme con SUNAT que su régimen permite factura; si no, cambiar a «boleta» en toda la web, schema, `llms.txt` y presentaciones.
+7. **Factura:** la web dice «boleta y factura». Confirmado por el dueño el 12-12-2026: está en el Régimen MYPE Tributario (RMT), que permite emitir factura. Si cambia de régimen, revisar la web, schema, `llms.txt` y presentaciones.
 8. **Sin cifras de normativa no verificadas** (por ejemplo, minutos de autonomía de luces de emergencia).
 9. **Lo industrial** se menciona, pero sin página propia (el negocio lo hace solo ocasionalmente).
 10. **URL `/electricista-obras-civiles-arequipa`:** se mantiene aunque el contenido sea «acabados para constructoras», porque ya está indexada. Si se cambia, añadir una redirección 301 en `vercel.json` y actualizar sitemap, schema, `llms.txt`, enlaces y presentaciones.
@@ -98,28 +99,30 @@ Lista de comprobación antes de cada `git push`:
 
 ## 6. Presentaciones PDF
 
-- **Carpeta:** `QUILLA-ELECTRIC\marketing\presentaciones\` (fuera de este repo). El generador toma las fotos de `QUILLA-ELECTRIC\web\img`.
+- **Estilo:** formal desde el 23-12-2026, igual que la tarjeta y el tríptico: azul marino `#0f2a4a` y blanco, amarillo solo en líneas finas, letra Figtree incluida en el PDF, sin emojis. Colores, logo, datos y servicios comunes en `QUILLA-ELECTRIC\marketing\_marca\marca.js`.
+- **Carpeta:** `QUILLA-ELECTRIC\marketing\presentaciones\` (fuera de este repo).
 - **Archivos:** `presentaciones/Quilla-Electric-presentacion-servicios.pdf` (7 pág.) y `presentaciones/Quilla-Electric-presentacion-constructoras.pdf` (6 pág.).
 - **Copia pública:** `descargas/quilla-electric-presentacion-constructoras.pdf`, enlazada desde la página de constructoras. Si cambia el PDF, **copiarlo también aquí** y actualizar el tamaño en el texto del enlace.
 - **Cómo regenerarlas:**
   1. `cd presentaciones/src` → `npm install` (instala `qrcode`, declarado en `package.json`).
-  2. `node generar-presentaciones.js` → crea los HTML en `presentaciones/src/`.
-  3. Imprimir a PDF con Microsoft Edge:
-     ```
-     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf="C:\PROYECTOS\QUILLA-ELECTRIC\marketing\presentaciones\Quilla-Electric-presentacion-servicios.pdf" "file:///C:/PROYECTOS/QUILLA-ELECTRIC/marketing/presentaciones/src/presentacion-servicios.html"
-     ```
-     (repetir con `constructoras`).
+  2. `node generar-presentaciones.js` → crea los HTML, los imprime a PDF con Edge y copia el de constructoras a `descargas/`. Luego actualizar el tamaño en el enlace de `electricista-obras-civiles-arequipa.html` (hoy 374 KB).
 - Actualmente **no llevan fotos** (decisión del dueño). Cuando haya fotos reales de trabajos, se pueden volver a añadir.
 
 ---
 
 ## 6b. Tarjeta de presentación
 
-- **Formato:** 9 × 5,5 cm horizontal (estándar en Perú), frente azul marino con logo y WhatsApp; reverso con los 6 servicios, QR a WhatsApp (mensaje «tengo su tarjeta…») y Garantía · Boleta y factura · Lun–Sáb 24 h.
+- **Formato:** 9 × 5,5 cm horizontal (estándar en Perú). Versión formal del 23-12-2026 con la paleta azul marino de la web: frente azul marino con el logo centrado, nombre, línea amarilla fina y «Instalaciones eléctricas · Arequipa»; reverso blanco con teléfono, correo, web, RUC (boleta y factura), horario y garantía, QR a WhatsApp (mensaje «Hola, tengo su tarjeta») y franja azul con los 6 servicios actuales (con picado de paredes, sin extractores).
 - **Carpeta:** `QUILLA-ELECTRIC\marketing\tarjetas\` (fuera de este repo).
-- **Archivos:** `tarjetas/Quilla-Electric-tarjeta-imprenta.pdf` (2 pág. de 96 × 61 mm: 3 mm de sangrado por lado, para la imprenta) y `tarjetas/Quilla-Electric-tarjetas-hoja-A4.pdf` (10 por hoja con marcas de corte; reverso en espejo para doble cara, volteo por borde largo).
-- **Cómo regenerarla:** `cd tarjetas/src` → `npm install` → `node generar-tarjetas.js` → imprimir `tarjeta-imprenta.html` y `tarjeta-hoja-a4.html` a PDF con Edge (mismo comando que las presentaciones).
-- Si cambia el teléfono, los servicios o «boleta y factura» (pendiente 7), regenerarla.
+- **Archivos:** `tarjetas/Quilla-Electric-tarjeta-imprenta.pdf` (2 pág. de 96 × 61 mm: 3 mm de sangrado por lado, para la imprenta) y `tarjetas/Quilla-Electric-tarjetas-hoja-A4.pdf` (8 por hoja con sangrado y marcas de corte; doble cara con volteo por borde largo).
+- **Cómo regenerarla:** `cd tarjetas/src` → `npm install` → `node generar-tarjetas.js` (crea los PDF y la vista previa con Edge).
+- Si cambia el teléfono, los servicios o «boleta y factura» (decisión 7), cambiarlo en `marketing/_marca/marca.js` y regenerar tarjeta, tríptico y presentaciones.
+
+## 6c. Tríptico (brochure)
+
+- **Formato:** A4 horizontal plegado en «C» (tipo carta), paneles de 100 / 100 / 97 mm (el de 97 mm es la solapa interior). PDF de 2 páginas de 303 × 216 mm (3 mm de sangrado): página 1 exterior (solapa «Por qué elegirnos», contacto con QR y portada), página 2 interior (quiénes somos y cómo trabajamos, los 6 servicios, constructoras y zonas).
+- **Archivos:** `QUILLA-ELECTRIC\marketing\brochure\Quilla-Electric-triptico-A4.pdf` y vistas previas `triptico-vista-exterior.png` e `interior.png`.
+- **Cómo regenerarlo:** `cd brochure/src` → `npm install` → `node generar-triptico.js`.
 
 ---
 
@@ -128,7 +131,7 @@ Lista de comprobación antes de cada `git push`:
 **Del dueño (fuera del código):**
 1. Reseñas reales en la ficha de Google (meta: 20–25 en 3 meses) y responderlas todas.
 2. Ficha de Google: solo el 902 330 555, categoría «Electricista», servicios, zona de servicio y fotos reales.
-3. Confirmar con SUNAT si puede emitir factura.
+3. ~~Confirmar con SUNAT si puede emitir factura.~~ Hecho el 12-12-2026 (RMT).
 4. Directorios con datos idénticos: Páginas Amarillas Perú, Bing Places, Apple Business Connect.
 5. Más fotos reales: del equipo y de extractores (ya hay 9 fotos de obra, desde el 03-12-2026).
 6. Exportar Search Console → Rendimiento a **finales de diciembre de 2026** y comparar con la sección 1.

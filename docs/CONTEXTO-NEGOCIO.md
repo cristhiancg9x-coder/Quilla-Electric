@@ -4,7 +4,7 @@ Documento de referencia para redactar contenido y SEO. Solo datos confirmados po
 
 ## Quiénes somos
 - **Nombre comercial:** Quilla Electric · **Equipo:** Equipo Quilla (técnicos electricistas especializados).
-- **RUC:** 10775739245 · Emite boleta y factura (pendiente confirmar con SUNAT si el régimen permite factura).
+- **RUC:** 10775739245 · Emite boleta y factura (persona natural con negocio, Régimen MYPE Tributario; confirmado por el dueño el 12-12-2026).
 - **Teléfono / WhatsApp:** +51 902 330 555 (único número vigente; no publicar ningún otro número).
 - **Correo:** quillaelectric525@gmail.com
 - **Redes:** Facebook QuillaElectricArequipa · Instagram @quillaelectric · Ficha de Google (kgmid /g/11mrrqlfrd)
