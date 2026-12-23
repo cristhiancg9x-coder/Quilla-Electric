@@ -1,0 +1,188 @@
+/* Tema de Navidad · lo carga navidad.js solo hasta el 6 de enero.
+   Todo va encima de la página (posición absoluta o fija): no mueve el contenido. */
+
+/* Guirnalda de luces bajo la cabecera */
+html.navidad .barra-electrica::before,
+html.navidad .barra-electrica::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 20px;
+    pointer-events: none;
+    background-repeat: repeat-x;
+}
+
+html.navidad .barra-electrica::before {
+    background-image:
+        linear-gradient(#3a3a3a, #3a3a3a),
+        radial-gradient(ellipse 4.5px 6.5px at 50% 12px, #e0312b 94%, transparent 100%),
+        radial-gradient(ellipse 4.5px 6.5px at 50% 12px, #ffc21a 94%, transparent 100%);
+    background-size: 100% 1.5px, 112px 20px, 112px 20px;
+    background-position: 0 3px, 0 0, 56px 0;
+}
+
+html.navidad .barra-electrica::after {
+    background-image:
+        radial-gradient(ellipse 4.5px 6.5px at 50% 12px, #1f9d55 94%, transparent 100%),
+        radial-gradient(ellipse 4.5px 6.5px at 50% 12px, #2f7fe0 94%, transparent 100%);
+    background-size: 112px 20px, 112px 20px;
+    background-position: 28px 0, 84px 0;
+}
+
+/* Gorro navideño sobre el logo */
+html.navidad .logo-container {
+    position: relative;
+}
+
+html.navidad .logo-container::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: -12px;
+    width: 30px;
+    height: 24px;
+    rotate: -16deg;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M5 24C9 11 18 3 29 4c4 .5 7 4 7 9-3-2-6-3-8-1-1 5 1 9 2 12z' fill='%23d62828'/%3E%3Crect x='2' y='21' width='31' height='9' rx='4.5' fill='%23fff' stroke='%23d8d3c4'/%3E%3Ccircle cx='36' cy='14' r='4' fill='%23fff' stroke='%23d8d3c4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Nieve suave en la portada */
+html.navidad .navidad-nieve {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 20px 30px, #9fb4cc 2px, transparent 2.5px),
+        radial-gradient(circle at 90px 80px, #b6c6d9 1.5px, transparent 2px),
+        radial-gradient(circle at 150px 140px, #9fb4cc 2.5px, transparent 3px),
+        radial-gradient(circle at 60px 170px, #c3d0df 1.5px, transparent 2px);
+    background-size: 180px 200px;
+    opacity: 0.7;
+}
+
+/* Botón de música */
+.navidad-musica {
+    position: fixed;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 950;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1.1rem 0.55rem 0.8rem;
+    border: 2px solid #d62828;
+    border-radius: 50px;
+    background: var(--ink, #161616);
+    color: #ffffff;
+    font: inherit;
+    text-align: left;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(22, 22, 22, 0.22);
+}
+
+.navidad-musica:hover {
+    background: #2a2a2a;
+}
+
+.navidad-musica:focus-visible {
+    outline: 3px solid var(--yellow, #ffc21a);
+    outline-offset: 3px;
+}
+
+.navidad-musica-icono {
+    font-size: 1.5rem;
+}
+
+.navidad-musica-texto small {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--yellow, #ffc21a);
+}
+
+.navidad-musica-texto strong {
+    font-size: 1rem;
+}
+
+/* El botón de subir queda encima del de música */
+html.navidad .btn-top {
+    bottom: 5.5rem;
+}
+
+@media (max-width: 768px) {
+    html.navidad .barra-electrica::before {
+        background-size: 100% 1.5px, 84px 20px, 84px 20px;
+        background-position: 0 3px, 0 0, 42px 0;
+    }
+
+    html.navidad .barra-electrica::after {
+        background-size: 84px 20px, 84px 20px;
+        background-position: 21px 0, 63px 0;
+    }
+
+    .navidad-musica {
+        left: 1rem;
+        bottom: 5.75rem;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .navidad-musica-texto {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    html.navidad .btn-top {
+        bottom: 5.75rem;
+    }
+}
+
+/* Movimiento solo si la persona no lo ha desactivado en su equipo */
+@media (prefers-reduced-motion: no-preference) {
+    html.navidad .barra-electrica::before {
+        animation: navidad-brillo 1.6s ease-in-out infinite alternate;
+    }
+
+    html.navidad .barra-electrica::after {
+        animation: navidad-brillo 1.6s ease-in-out -0.8s infinite alternate;
+    }
+
+    html.navidad .navidad-nieve {
+        animation: navidad-nevar 14s linear infinite;
+    }
+
+    .navidad-musica[aria-pressed="true"] .navidad-musica-icono {
+        animation: navidad-campana 0.9s ease-in-out infinite alternate;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.navidad .navidad-nieve {
+        display: none;
+    }
+}
+
+@keyframes navidad-brillo {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
+
+@keyframes navidad-nevar {
+    from { background-position: 0 0; }
+    to { background-position: 40px 200px; }
+}
+
+@keyframes navidad-campana {
+    from { rotate: -14deg; }
+    to { rotate: 14deg; }
+}
