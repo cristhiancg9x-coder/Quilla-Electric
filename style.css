@@ -29,17 +29,19 @@
 }
 
 :root {
-    --ink: #161616;
-    --text: #454239;
-    --line: #e5e1d5;
-    --line-strong: #8a8576; /* bordes de formulario, contraste 3:1 */
+    --ink: #0f2a4a; /* azul marino de la marca */
+    --navy: #0f2a4a;
+    --navy-2: #1f4572;
+    --text: #3d4a5c;
+    --line: #dbe3ec;
+    --line-strong: #7b8794; /* bordes de formulario, contraste 3:1 */
     --paper: #ffffff;
-    --cream: #fff6d6;
-    --cream-soft: #fffbee;
+    --cream: #eaf1f8;
+    --cream-soft: #f4f8fc;
     --yellow: #ffc21a;
     --green: #15803d;
     --green-dark: #166534;
-    --on-dark: #d9d5c9;
+    --on-dark: #c9d6e6;
     --radius: 14px;
     --radius-sm: 10px;
     --space: clamp(3.25rem, 7vw, 5.5rem);
@@ -311,7 +313,8 @@ p {
 /* ---------- Portada ---------- */
 .hero {
     position: relative;
-    background: var(--cream);
+    background: var(--navy);
+    color: #ffffff;
     padding: clamp(2.5rem, 6vw, 5rem) 0;
     overflow: hidden;
 }
@@ -373,6 +376,29 @@ p {
     display: flex;
     gap: 0.85rem;
     flex-wrap: wrap;
+}
+
+/* Portada en azul marino: textos claros */
+.hero h1,
+.hero .subtitulo strong,
+.hero .hero-download a,
+.hero .breadcrumb-nav a {
+    color: #ffffff;
+}
+
+.hero .breadcrumb-nav,
+.hero .subtitulo {
+    color: var(--on-dark);
+}
+
+.hero .btn-secondary {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.hero .btn-secondary:hover {
+    background: #ffffff;
+    color: var(--navy);
 }
 
 .hero-download {
@@ -459,7 +485,7 @@ p {
 }
 
 .btn-submit:hover:not(:disabled) {
-    background: #3a3833;
+    background: var(--navy-2);
 }
 
 .btn-submit:disabled {
@@ -811,7 +837,7 @@ p {
 .lightbox-modal {
     position: fixed;
     inset: 0;
-    background: rgba(22, 22, 22, 0.92);
+    background: rgba(15, 42, 74, 0.92);
     z-index: 2000;
     display: flex;
     align-items: center;
@@ -893,11 +919,11 @@ p {
 }
 
 details {
-    border-bottom: 1px solid #d8d2c0;
+    border-bottom: 1px solid #d3dce7;
 }
 
 .faq-container details:first-child {
-    border-top: 1px solid #d8d2c0;
+    border-top: 1px solid #d3dce7;
 }
 
 summary {
@@ -1050,7 +1076,7 @@ details[open] > summary::after {
 }
 
 .form-group ::placeholder {
-    color: #6b675c;
+    color: #5a6677;
 }
 
 .form-group input:focus,
@@ -1131,7 +1157,7 @@ footer {
 .footer-links {
     margin-top: 1.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid #3a3833;
+    border-top: 1px solid var(--navy-2);
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
@@ -1180,7 +1206,7 @@ footer :focus-visible {
     font-size: 1.05rem;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 6px 20px rgba(22, 22, 22, 0.22);
+    box-shadow: 0 6px 20px rgba(15, 42, 74, 0.22);
     transition: background-color 0.2s;
 }
 
@@ -1258,7 +1284,7 @@ footer :focus-visible {
         gap: 0;
         padding: 0.5rem 1.5rem 1.5rem;
         border-bottom: 1px solid var(--line);
-        box-shadow: 0 16px 24px rgba(22, 22, 22, 0.08);
+        box-shadow: 0 16px 24px rgba(15, 42, 74, 0.08);
     }
 
     .menu-links.active {
